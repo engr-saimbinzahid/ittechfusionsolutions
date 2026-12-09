@@ -15,4 +15,10 @@ Verified in Google Chrome against the production server on 10 December 2026. The
 
 Desktop and mobile screenshots are in artifacts/landing-qa. The final pass uses the production build so developer controls do not appear in the screenshots. The repository has no test script. The responsive and interaction checks ran through Playwright against the installed Chrome browser.
 
-The Impeccable review covered keyboard access, contrast, motion, responsive layout, performance and implementation integrity. The first rendered pass exposed wrapping in the compact header. The revised layout uses a mobile menu and moves quotation access into the page content. The server generates the globe geometry. Client-side JavaScript handles the menu, entry motion and solution selection.
+The Impeccable review covered keyboard access, contrast, motion, responsive layout, performance and implementation integrity. The first rendered pass exposed wrapping in the compact header. The revised layout uses a mobile menu and moves quotation access into the page content. The server projects the particle ring. Client-side JavaScript handles the menu, entry motion and solution selection.
+
+## Scroll and ambient motion
+
+Chrome checks against the production build at 1440, 768 and 390 px confirmed closed, intermediate and open lid transforms, and returned to the closed position when scrolling back. The base stays fixed. The delivery tiles settle in document order. The dotted ring, contact waves and footer light animate while visible. The ring pauses after scrolling away. Changing the operating-system motion preference in the open page restores the open laptop, settled tiles and static ambient artwork.
+
+The laptop filmstrip shows three scroll positions with standard motion on the top row and reduced motion below. It was captured in Chrome with Playwright because Impeccable's finite-duration recorder rejected the page's continuous ambient loops. The seven-width regression pass, lint, strict TypeScript check and production build also passed.

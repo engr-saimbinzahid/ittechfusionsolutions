@@ -1,3 +1,4 @@
+import { LandingMotion } from "@/features/landing/components/LandingMotion";
 import { Offerings } from "@/features/landing/components/Offerings";
 import { Approach } from "@/features/landing/components/Approach";
 import { About } from "@/features/landing/components/About";
@@ -9,7 +10,7 @@ import { Contact } from "@/features/landing/components/Contact";
 
 export default function Home() {
   return (
-    <div id="home">
+    <LandingMotion>
       <a className="skip" href="#main">
         Skip to content
       </a>
@@ -23,6 +24,6 @@ export default function Home() {
         <About />
       </main>
       <Contact />
-    </div>
+    </LandingMotion>
   );
 }

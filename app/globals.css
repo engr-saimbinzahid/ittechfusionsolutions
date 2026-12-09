@@ -367,15 +367,6 @@ h2 em {
   width: 100%;
   height: auto;
 }
-.domain-globe img {
-  position: absolute;
-  width: 36%;
-  height: auto;
-  border-radius: 50%;
-  padding: 7% 3%;
-  background: var(--night);
-  box-shadow: 0 4px 12px #12294122;
-}
 .domainlist h3,
 .stages h3 {
   font-size: clamp(1.1rem, 1.6vw, 1.55rem);
@@ -403,7 +394,12 @@ h2 em {
   margin: 1rem 0 1.25rem;
   max-width: 53ch;
 }
+.laptop {
+  perspective: 1100px;
+  perspective-origin: 50% 70%;
+}
 .screen {
+  transform-origin: center bottom;
   width: 86%;
   margin: auto;
   border: 9px solid #17191c;
@@ -483,9 +479,7 @@ h2 em {
   padding: clamp(3.5rem, 7vw, 6.5rem) 1rem;
   text-align: center;
   border-radius: 18px;
-  background:
-    url(/landing/waves.svg) center / cover,
-    linear-gradient(120deg, #0a283f, #040a11 63%);
+  background: linear-gradient(120deg, #0a283f, #040a11 63%);
   color: white;
 }
 .contactbox p {
@@ -756,5 +750,69 @@ footer {
   .switcher button {
     font-size: 0.8rem;
     padding: 0.45rem 0.65rem;
+  }
+}
+
+.contactbox,
+footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.contactbox::before,
+footer::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+.contactbox::before {
+  inset: -11%;
+  background: url(/landing/waves.svg) center / 100% 100% no-repeat;
+}
+footer::before {
+  inset: -25%;
+  background:
+    radial-gradient(ellipse at 36% 65%, #226487aa, transparent 47%),
+    radial-gradient(ellipse at 73% 18%, #5d497355, transparent 35%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .particle-ring {
+    transform-origin: 0 0;
+    animation: particle-orbit 34s linear infinite paused;
+  }
+  .contactbox::before {
+    animation: wave-drift 9s ease-in-out infinite alternate paused;
+  }
+  footer::before {
+    animation: footer-light 12s ease-in-out infinite alternate paused;
+  }
+  .domain-globe[data-animating] .particle-ring,
+  .contactbox[data-animating]::before,
+  footer[data-animating]::before {
+    animation-play-state: running;
+  }
+}
+@keyframes particle-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes wave-drift {
+  from {
+    transform: translate(-3%, 2%) rotate(-2deg);
+  }
+  to {
+    transform: translate(3%, -2%) rotate(2deg);
+  }
+}
+@keyframes footer-light {
+  from {
+    transform: translateX(-10%);
+    opacity: 0.65;
+  }
+  to {
+    transform: translateX(11%);
+    opacity: 1;
   }
 }

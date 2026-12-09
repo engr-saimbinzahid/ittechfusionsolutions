@@ -1,32 +1,44 @@
-import Image from "next/image";
 import { Vector3 } from "three";
 
-// Project a Fibonacci sphere once on the server. The illustration also works without WebGL.
-const points = Array.from({ length: 640 }, (_, index) => {
-  const y = 1 - (2 * (index + 0.5)) / 640;
-  const radius = Math.sqrt(1 - y * y);
-  const angle = index * Math.PI * (3 - Math.sqrt(5));
-  return new Vector3(radius * Math.cos(angle), y, radius * Math.sin(angle));
-}).sort((a, b) => a.z - b.z);
+const tubeRadius = 24;
+const ringRadius = 78;
+const tilt = new Vector3(1, 0, 0);
+const palette = ["#16759b", "#5fa5d2", "#284e81", "#ab634e", "#576db0"];
+
+// Project a tilted torus on the server so its depth and open center survive without JS.
+const particles = Array.from({ length: 56 * 12 }, (_, index) => {
+  const row = Math.floor(index / 56);
+  const aroundTube = (row * Math.PI * 2) / 12;
+  const aroundRing = ((index % 56) + row * 0.38) * ((Math.PI * 2) / 56);
+  const radius = ringRadius + tubeRadius * Math.cos(aroundTube);
+  const point = new Vector3(
+    radius * Math.cos(aroundRing),
+    radius * Math.sin(aroundRing),
+    tubeRadius * Math.sin(aroundTube),
+  ).applyAxisAngle(tilt, 0.62);
+  return { point, color: palette[(index * 7 + row) % palette.length] };
+}).sort((a, b) => a.point.z - b.point.z);
+
 export function DomainGlobe() {
   return (
     <div className="domain-globe" aria-hidden="true">
-      <svg viewBox="0 0 240 240">
-        <circle cx="120" cy="120" r="108" fill="#f2f7fc" />
-        {points.map(({ x, y, z }, i) => (
-          <circle
-            key={i}
-            cx={120 + x * 107}
-            cy={120 + y * 107}
-            r={1.5 + (z + 1) * 0.65}
-            fill={
-              ["#256192", "#77ade9", "#375687", "#dc7c56", "#6c8fbd"][i % 5]
-            }
-            opacity={0.5 + (z + 1) * 0.24}
-          />
-        ))}
+      <svg viewBox="-112 -112 224 224">
+        <g className="particle-ring">
+          {particles.map(({ point, color }, index) => {
+            const depth = (point.z + 72) / 144;
+            return (
+              <circle
+                key={index}
+                cx={point.x}
+                cy={point.y}
+                r={1.35 + 1.6 * depth}
+                fill={color}
+                opacity={0.4 + 0.59 * depth}
+              />
+            );
+          })}
+        </g>
       </svg>
-      <Image src="/landing/emblem.webp" alt="" width={100} height={52} />
     </div>
   );
 }
