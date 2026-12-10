@@ -1,0 +1,69 @@
+import { site } from "./content";
+
+export interface CatalogResponse<T> {
+  success: boolean;
+  data?: T[];
+}
+
+export interface Course {
+  slug: string;
+  title: string;
+  category: string;
+  short_description: string;
+  duration: string | null;
+  fee: string | null;
+  image_url: string | null;
+  is_published: number;
+}
+
+export interface Workshop {
+  slug: string;
+  title: string;
+  category: string;
+  short_description: string;
+  date_time: string | null;
+  duration: string | null;
+  fee: string | null;
+  is_published: number;
+}
+
+export interface PackagePlan {
+  slug: string;
+  name: string;
+  price_pkr: number;
+  billing_period: string;
+  tagline: string;
+  is_published: number;
+}
+
+export interface ServiceRecord {
+  slug: string;
+  title: string;
+  category: string;
+  short_description: string;
+  image_url: string | null;
+  is_active: number;
+  pricing_model: string | null;
+}
+
+export interface ProjectRecord {
+  slug: string;
+  title: string;
+  category: string;
+  short_description: string;
+  image_url: string | null;
+  is_featured: number;
+}
+
+export async function getCatalog<T>(name: string): Promise<T[]> {
+  try {
+    const response = await fetch(`${site}/api/${name}`, {
+      next: { revalidate: 1800 },
+    });
+    if (!response.ok) return [];
+    const result = (await response.json()) as CatalogResponse<T>;
+    return result.success && Array.isArray(result.data) ? result.data : [];
+  } catch {
+    return [];
+  }
+}

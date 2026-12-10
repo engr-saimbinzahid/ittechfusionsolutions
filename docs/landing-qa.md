@@ -22,3 +22,7 @@ The Impeccable review covered keyboard access, contrast, motion, responsive layo
 Chrome checks against the production build at 1440, 768 and 390 px confirmed closed, intermediate and open lid transforms, and returned to the closed position when scrolling back. The base stays fixed. The delivery tiles settle in document order. The dotted ring, contact waves and footer light animate while visible. The ring pauses after scrolling away. Changing the operating-system motion preference in the open page restores the open laptop, settled tiles and static ambient artwork.
 
 The laptop filmstrip shows three scroll positions with standard motion on the top row and reduced motion below. It was captured in Chrome with Playwright because Impeccable's finite-duration recorder rejected the page's continuous ambient loops. The seven-width regression pass, lint, strict TypeScript check and production build also passed.
+
+## Header refinement
+
+On 10 December 2026, Chrome checks at 1440 × 900 and 390 × 844 verified the transparent user-provided logo, centered offer fade, and compact mobile layout. The offer pauses on hover or keyboard focus, remains static for reduced-motion users, and hides after scrolling while the navigation stays visible. At 390 px, document width matched the viewport. Captures: `artifacts/landing-qa/header-desktop-production.png` and `artifacts/landing-qa/header-mobile-production.png`.

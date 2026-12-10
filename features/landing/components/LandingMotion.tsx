@@ -7,7 +7,13 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-export function LandingMotion({ children }: { children: ReactNode }) {
+export function LandingMotion({
+  children,
+  containerId,
+}: {
+  children: ReactNode;
+  containerId?: string;
+}) {
   const root = useRef<HTMLDivElement>(null);
   useGSAP(
     () => {
@@ -82,7 +88,7 @@ export function LandingMotion({ children }: { children: ReactNode }) {
     { scope: root },
   );
   return (
-    <div ref={root} id="home">
+    <div ref={root} id={containerId}>
       {children}
     </div>
   );

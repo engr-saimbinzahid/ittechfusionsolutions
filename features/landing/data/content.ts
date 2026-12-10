@@ -1,11 +1,32 @@
 export const site = "https://ittechfusionsolutions.com";
 export const email = "info@ittechfusionsolutions.com";
 export const navigation = [
-  ["Services", "#services"],
-  ["Academy", "#academy"],
-  ["Approach", "#approach"],
-  ["Company", "#about"],
-  ["Contact", "#contact"],
+  ["Home", "/"],
+  ["About", "/about"],
+  ["Services", "/services"],
+  ["Academy", "/academy"],
+  ["Portfolio", "/portfolio"],
+] as const;
+
+export const serviceTicker = [
+  [
+    "IT Academy",
+    "Practical courses and technical workshops",
+    "/academy",
+    "Explore learning",
+  ],
+  [
+    "Engineering",
+    "Software, cybersecurity and cloud services",
+    "/services",
+    "View services",
+  ],
+  [
+    "AI & automation",
+    "Connected workflows for business teams",
+    "/services",
+    "Explore solutions",
+  ],
 ] as const;
 
 export const pathways = [

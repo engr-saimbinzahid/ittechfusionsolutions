@@ -10,7 +10,7 @@ import { Contact } from "@/features/landing/components/Contact";
 
 export default function Home() {
   return (
-    <LandingMotion>
+    <LandingMotion containerId="home">
       <a className="skip" href="#main">
         Skip to content
       </a>

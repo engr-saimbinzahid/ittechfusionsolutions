@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { email, navigation, site } from "../data/content";
 import { Arrow } from "./Arrow";
 export function Contact() {
@@ -15,6 +16,9 @@ export function Contact() {
         </a>
       </section>
       <footer>
+        <div className="footer-wordmark" aria-hidden="true">
+          IT TECHFUSION
+        </div>
         <div className="container footgrid">
           <div>
             <b>IT TechFusion Solutions</b>
@@ -22,21 +26,23 @@ export function Contact() {
           </div>
           <div>
             <h3>Explore</h3>
-            {navigation.slice(0, 4).map(([label, href]) => (
-              <a key={label} href={href}>
+            {navigation.map(([label, href]) => (
+              <Link key={label} href={href}>
                 {label}
-              </a>
+              </Link>
             ))}
           </div>
           <div>
             <h3>Resources</h3>
             {[
-              ["Courses", "courses"],
-              ["Workshops", "workshops"],
-              ["Projects", "projects"],
-              ["Request a quote", "quote"],
+              ["Courses & workshops", "academy"],
+              ["Portfolio", "portfolio"],
+              ["Project inquiry", "quote"],
             ].map(([label, path]) => (
-              <a key={path} href={site + "/" + path + ".html"}>
+              <a
+                key={path}
+                href={path === "quote" ? site + "/quote.html" : "/" + path}
+              >
                 {label}
               </a>
             ))}

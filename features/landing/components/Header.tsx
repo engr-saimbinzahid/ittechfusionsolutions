@@ -1,12 +1,37 @@
 "use client";
 import Image from "next/image";
-import { useRef, useState } from "react";
-import { navigation, site } from "../data/content";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { navigation, serviceTicker, site } from "../data/content";
 import { Arrow } from "./Arrow";
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [activeAnnouncement, setActiveAnnouncement] = useState(0);
+  const [announcementPaused, setAnnouncementPaused] = useState(false);
+  const [showAnnouncement, setShowAnnouncement] = useState(true);
   const toggle = useRef<HTMLButtonElement>(null);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reduceMotion.matches || announcementPaused) return;
+
+    const timer = window.setInterval(() => {
+      setActiveAnnouncement((current) => (current + 1) % serviceTicker.length);
+    }, 5200);
+
+    return () => window.clearInterval(timer);
+  }, [announcementPaused]);
+
+  useEffect(() => {
+    const updateAnnouncement = () => setShowAnnouncement(window.scrollY < 48);
+    updateAnnouncement();
+    window.addEventListener("scroll", updateAnnouncement, { passive: true });
+    return () => window.removeEventListener("scroll", updateAnnouncement);
+  }, []);
+
   return (
     <header
       className="mast"
@@ -17,24 +42,53 @@ export function Header() {
         }
       }}
     >
-      <div className="announcement">
-        <span>IT Academy</span> Practical courses &amp; technical workshops{" "}
-        <a href="#academy" onClick={() => setOpen(false)}>
-          Explore training <Arrow />
-        </a>
+      <div
+        className={showAnnouncement ? "announcement" : "announcement is-hidden"}
+        role="region"
+        aria-label="Featured services"
+        onMouseEnter={() => setAnnouncementPaused(true)}
+        onMouseLeave={() => setAnnouncementPaused(false)}
+        onFocus={() => setAnnouncementPaused(true)}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) {
+            setAnnouncementPaused(false);
+          }
+        }}
+      >
+        <div
+          className="announcement-slide"
+          aria-live="polite"
+          key={serviceTicker[activeAnnouncement][0]}
+        >
+          <span className="announcement-label">
+            {serviceTicker[activeAnnouncement][0]}
+          </span>
+          <span className="announcement-message">
+            {serviceTicker[activeAnnouncement][1]}
+          </span>
+          <Link
+            className="announcement-link"
+            href={serviceTicker[activeAnnouncement][2]}
+          >
+            {serviceTicker[activeAnnouncement][3]} <Arrow />
+          </Link>
+        </div>
       </div>
       <div className="container navrow">
-        <a
+        <Link
           className="brand"
-          href="#home"
+          href="/"
           aria-label="IT TechFusion Solutions home"
           onClick={() => setOpen(false)}
         >
-          <Image src="/landing/emblem.webp" alt="" width={62} height={32} />
-          <span>
-            IT TechFusion<small>SOLUTIONS</small>
-          </span>
-        </a>
+          <Image
+            src="/brand/it-techfusion-logo.png"
+            alt="IT TechFusion"
+            width={1536}
+            height={1024}
+            priority
+          />
+        </Link>
         <button
           ref={toggle}
           className="menutoggle"
@@ -63,9 +117,14 @@ export function Header() {
           className={open ? "links open" : "links"}
         >
           {navigation.map(([name, url]) => (
-            <a key={name} href={url} onClick={() => setOpen(false)}>
+            <Link
+              key={name}
+              href={url}
+              aria-current={pathname === url ? "page" : undefined}
+              onClick={() => setOpen(false)}
+            >
               {name}
-            </a>
+            </Link>
           ))}
         </nav>
         <a className="navquote" href={site + "/quote.html"}>
