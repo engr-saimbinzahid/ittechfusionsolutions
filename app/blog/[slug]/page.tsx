@@ -1,0 +1,81 @@
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import sanitize from "sanitize-html";
+import {
+  InteriorLayout,
+  InteriorHero,
+} from "@/features/landing/components/InteriorLayout";
+import { site } from "@/features/landing/data/content";
+import { getCatalog } from "@/features/landing/data/catalog";
+import type { Post } from "@/features/journal/Journal";
+type Props = { params: Promise<{ slug: string }> };
+export async function generateStaticParams() {
+  const posts = await getCatalog<Post>("blogs");
+  return (
+    posts.length ? posts : [{ slug: "why-cybersecurity-matters-2026" }]
+  ).map(({ slug }) => ({ slug }));
+}
+async function article(
+  slug: string,
+): Promise<(Post & { content: string }) | null> {
+  const response = await fetch(
+    site + "/api/blogs/post/" + encodeURIComponent(slug),
+    { next: { revalidate: 1800 } },
+  );
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error("Journal service unavailable");
+  const { data } = await response.json();
+  return data?.is_published === 1 ? data : null;
+}
+export async function generateMetadata({ params }: Props) {
+  const p = await article((await params).slug);
+  return {
+    title: (p?.title || "Article") + " | IT TechFusion Solutions",
+    description: p?.excerpt,
+  };
+}
+export default async function Article({ params }: Props) {
+  const p = await article((await params).slug);
+  if (!p) notFound();
+  const body = sanitize(p.content, {
+    allowedTags: [
+      "p",
+      "h2",
+      "h3",
+      "h4",
+      "strong",
+      "b",
+      "em",
+      "i",
+      "ul",
+      "ol",
+      "li",
+      "blockquote",
+      "code",
+      "pre",
+      "a",
+      "br",
+    ],
+    allowedAttributes: { a: ["href"] },
+    allowedSchemes: ["https", "http", "mailto"],
+  });
+  return (
+    <InteriorLayout>
+      <InteriorHero
+        title={p.title}
+        description={p.excerpt}
+        image="/services/security.webp"
+      >
+        <Link className="pill white" href="/blog">
+          ← Journal
+        </Link>
+      </InteriorHero>
+      <article className="container article-body">
+        <p className="catalog-category">
+          {p.category} · {p.author}
+        </p>
+        <div dangerouslySetInnerHTML={{ __html: body }} />
+      </article>
+    </InteriorLayout>
+  );
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Refund Policy",
+  "updated": "Effective Date: October 2026 · IT TechFusion Solutions (Multan, Punjab, Pakistan)",
+  "sections": [
+    {
+      "title": "1. Overview & Commitment to Fairness",
+      "html": "<p>\n            At <strong>IT TechFusion Solutions</strong>, we pride ourselves on exceptional craftsmanship, transparent engineering scopes, and verifiable technical deliverables. Because we deliver customized software development, security audits, technical consulting, and digital services involving dedicated engineering time and specialized tooling, our refund policy is designed to be fair, transparent, and balanced for both our clients and our engineering workforce.\n          </p>"
+    },
+    {
+      "title": "2. Monthly Retainer Packages",
+      "html": "<p>\n            Our approved monthly packages (<strong>Startup at PKR 29,999/mo, Standard at PKR 59,999/mo, Advanced at PKR 119,999/mo, and Premium starting from PKR 199,999/mo</strong>) operate on a recurring 30-day prepaid billing cycle:\n          </p>\n          <ul>\n            <li><strong>Prepaid Cycles:</strong> Monthly fees reserve dedicated engineering capacity, server resources, and SLA support hours for that specific 30-day window. Once a monthly billing cycle has commenced, the retainer fee for that active cycle is strictly non-refundable.</li>\n            <li><strong>Advance Cancellation:</strong> Clients may cancel upcoming renewals at any time by providing written notice at least <strong>15 calendar days</strong> prior to the next billing date. Upon receipt of notice, no further charges will occur.</li>\n            <li><strong>Service Outage Credit:</strong> If we fail to meet our guaranteed SLA commitments due solely to an unexcused failure on our part, we will issue a prorated service credit toward your next billing statement upon verified review.</li>\n          </ul>"
+    },
+    {
+      "title": "3. Milestone-Based Custom Projects & Web Development",
+      "html": "<p>\n            Custom software, web applications, and standalone platforms (including WordPress, WooCommerce, and Shopify development):\n          </p>\n          <ul>\n            <li><strong>Initial Scoping Deposit:</strong> The initial project deposit (typically 40%) is eligible for a full refund if cancellation is requested in writing within <strong>48 hours of payment</strong> AND prior to the kickoff discovery workshop or architecture design work commencing. Once technical discovery, wireframing, or architecture development has begun, the deposit is strictly non-refundable to cover consumed engineering hours.</li>\n            <li><strong>Milestone Payments:</strong> Once an intermediate milestone (e.g., prototype delivery, staging deployment) has been reviewed, demonstrated, and accepted by the client, the corresponding milestone payment is non-refundable.</li>\n            <li><strong>Client-Initiated Cancellation:</strong> Should a client choose to terminate a project prematurely, IT TechFusion Solutions will invoice for all hours or deliverables completed up to the termination date. Unexpended funds beyond the completed work will be refunded to the client.</li>\n          </ul>"
+    },
+    {
+      "title": "4. Cybersecurity Assessments & Penetration Testing (VAPT)",
+      "html": "<p>\n            Due to the highly sensitive, intensive nature of cybersecurity engagements:\n          </p>\n          <ul>\n            <li>Once a formal Written Rules of Engagement (RoE) is executed and security reconnaissance or active testing commences, payments for penetration testing and vulnerability assessments are <strong>strictly non-refundable</strong>.</li>\n            <li>All technical findings, vulnerability evidence, CVSS ratings, and remediation roadmaps gathered up to that point remain the confidential property of the client.</li>\n            <li>Every comprehensive penetration test includes <strong>one complimentary re-test</strong> of remediated findings within 30 calendar days of initial report delivery at no additional fee.</li>\n          </ul>"
+    },
+    {
+      "title": "5. AI Solutions & Third-Party Disbursements",
+      "html": "<p>\n            For AI development, API integrations, and cloud infrastructure:\n          </p>\n          <ul>\n            <li>Any third-party licensing fees, cloud computing credits (AWS, Google Cloud, Azure), domain purchases, premium theme/plugin licenses, or external LLM API usage tokens (OpenAI, Anthropic, Google) paid directly on behalf of the client are <strong>100% non-refundable</strong> under all circumstances.</li>\n          </ul>"
+    },
+    {
+      "title": "6. Formal Refund Request Procedure",
+      "html": "<p>\n            To submit an official refund review request, please adhere to the following protocol:\n          </p>\n          <ol>\n            <li>Send an email to <a href=\"mailto:info@ittechfusionsolutions.com\">info@ittechfusionsolutions.com</a> with the subject line: <code>Refund Request — [Your Company Name] — [Invoice Number]</code>.</li>\n            <li>Provide your transaction ID, project contract reference, and a detailed explanation of the grievance or circumstances.</li>\n            <li>Our billing directorate will review your request and acknowledge receipt within <strong>2 business days</strong>.</li>\n            <li>A formal determination will be delivered within <strong>5 business days</strong>. If approved, refunds are credited back to the original funding source (Bank Transfer, Payoneer, or Wise) within <strong>7 to 10 banking business days</strong>.</li>\n          </ol>"
+    }
+  ]
+}

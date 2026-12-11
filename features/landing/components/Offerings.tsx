@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useState } from "react";
-import { offerings, site } from "../data/content";
+import { offerings } from "../data/content";
 import { Arrow } from "./Arrow";
 export function Offerings() {
   const [selected, select] = useState(0);
@@ -32,13 +32,14 @@ export function Offerings() {
               <li key={text}>{text}</li>
             ))}
           </ul>
-          <a className="pill" href={site + "/" + offer.url + ".html"}>
+          <a className="pill" href={"/" + offer.url}>
             {offer.action}
             <Arrow />
           </a>
         </div>
         <Image
-          src={"/landing/" + offer.image + ".webp"}
+          key={offer.image}
+          src={"/services/" + offer.image + ".webp"}
           alt=""
           width={740}
           height={500}

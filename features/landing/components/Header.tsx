@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { navigation, serviceTicker, site } from "../data/content";
+import { navigation, serviceTicker } from "../data/content";
 import { Arrow } from "./Arrow";
 
 export function Header() {
@@ -127,7 +127,7 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <a className="navquote" href={site + "/quote.html"}>
+        <a className="navquote" href={"/quote"}>
           Get a quote <Arrow diagonal />
         </a>
       </div>

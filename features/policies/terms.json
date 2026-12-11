@@ -1,0 +1,54 @@
+{
+  "title": "Terms & Conditions",
+  "updated": "Last updated: October 2026 · IT TechFusion Solutions (Multan, Punjab, Pakistan)",
+  "sections": [
+    {
+      "title": "1. Acceptance of Terms",
+      "html": "<p>\n            By accessing this website, submitting an inquiry, requesting a project quote, or engaging <strong>IT TechFusion Solutions</strong> (\"the Company\", \"we\", \"us\") for services, you (\"the Client\", \"you\") agree to be legally bound by these Terms and Conditions and our Privacy Policy, Cancellation Policy, and Refund Policy. If you are entering into this agreement on behalf of a corporate entity, you represent that you possess the full legal authority to bind that entity.\n          </p>"
+    },
+    {
+      "title": "2. Scope of Services & Statements of Work",
+      "html": "<p>\n            All professional engagements are executed based on mutually agreed Statements of Work (SOW), technical proposals, or formal service invoices. Any modification, scope expansion, or feature addition requested by the Client outside the documented SOW will be evaluated under a written Change Order and billed at our standard hourly engineering rates.\n          </p>"
+    },
+    {
+      "title": "3. Monthly Retainer Packages",
+      "html": "<p>\n            Our monthly service tiers (<strong>Startup at PKR 29,999/mo, Standard at PKR 59,999/mo, Advanced at PKR 119,999/mo, and Premium starting from PKR 199,999/mo</strong>) are governed by the following subscription conditions:\n          </p>\n          <ul>\n            <li><strong>Billing Cycle:</strong> Retainer fees are invoiced and payable in advance at the start of each 30-day billing cycle.</li>\n            <li><strong>Package Scope:</strong> Each tier includes the precise service deliverables, support hours, and limitations outlined in its official specification. Custom software engineering, full-scope penetration tests, and third-party ad spend are excluded from standard retainers unless explicitly stated.</li>\n            <li><strong>Notice for Termination:</strong> To cancel or modify a monthly subscription, the Client must furnish written notice at least <strong>15 calendar days</strong> prior to the subsequent monthly billing cycle.</li>\n          </ul>"
+    },
+    {
+      "title": "4. Standalone & Custom Software Projects",
+      "html": "<p>\n            For milestone-based engineering projects (including custom WordPress from PKR 60,000, WooCommerce from PKR 90,000, Shopify from PKR 85,000, and bespoke web apps):\n          </p>\n          <ul>\n            <li><strong>Milestone Structure:</strong> Typically structured as 40% mobilization deposit, 30% intermediate milestone demo, and 30% final pre-launch deployment.</li>\n            <li><strong>Revision Cycles:</strong> Unless otherwise specified in the SOW, each design and functional milestone includes up to <strong>two (2) rounds of revisions</strong>. Further revision requests will be billed on a time-and-materials basis.</li>\n            <li><strong>Acceptance Period:</strong> The Client has ten (10) business days from delivery of each milestone to review and report any non-conformities. If no feedback is provided within 10 days, the milestone is deemed accepted.</li>\n          </ul>"
+    },
+    {
+      "title": "5. Cybersecurity Assessments & Penetration Testing Terms",
+      "html": "<p>\n            The execution of security assessments, Vulnerability Assessment &amp; Penetration Testing (VAPT), and ethical hacking audits is strictly subject to ethical and legal constraints:\n          </p>\n          <ul>\n            <li><strong>Mandatory Written Authorization:</strong> Under no circumstances will testing commence without a fully executed <strong>Written Rules of Engagement (RoE)</strong> document, signed by an authorized corporate officer certifying asset ownership or hosting authorization.</li>\n            <li><strong>Strict Ethical Non-Disclosure:</strong> All vulnerability intelligence, zero-day proofs-of-concept, exploitation vectors, and architecture vulnerabilities uncovered during testing are treated under absolute commercial non-disclosure and will never be published or shared with third parties.</li>\n            <li><strong>Safe Testing Practice:</strong> We employ industry-standard care (OWASP, NIST SP 800-115, PTES) to prevent operational disruption; however, the Client acknowledges that security testing inherently involves probes against live software, and the Company shall not be liable for incidental system instability where testing conformed strictly to the agreed RoE.</li>\n          </ul>"
+    },
+    {
+      "title": "6. Artificial Intelligence & Automations",
+      "html": "<p>\n            For custom AI chatbots, autonomous agents, and workflow automations:\n          </p>\n          <ul>\n            <li><strong>Data Ownership:</strong> All corporate training data, private documents, customer interactions, and vector embeddings remain the exclusive property of the Client.</li>\n            <li><strong>Third-Party Model Dependencies:</strong> Our solutions interface with third-party foundation models (OpenAI, Anthropic, Google Gemini). The Company cannot guarantee continuous availability or behavior consistency of third-party model APIs beyond the provider's official SLA.</li>\n          </ul>"
+    },
+    {
+      "title": "7. Social Media Management & Growth Disclaimers",
+      "html": "<p>\n            For UK TikTok Management, YouTube SEO, and digital growth services:\n          </p>\n          <ul>\n            <li><strong>Platform Terms Compliance:</strong> All growth strategies strictly comply with the Terms of Service of TikTok (ByteDance), YouTube (Google LLC), and Meta.</li>\n            <li><strong>Organic Methods Only:</strong> We strictly prohibit and never deliver bot traffic, fake views, purchased subscribers, or artificial engagement.</li>\n            <li><strong>Algorithmic Disclaimer:</strong> Because social platform algorithms are proprietary and evolve dynamically, the Company does not guarantee specific follower counts, viral views, or instant monetization milestones. Performance is driven by high-quality content production and empirical retention analysis.</li>\n          </ul>"
+    },
+    {
+      "title": "8. Intellectual Property & Code Ownership",
+      "html": "<p>\n            Upon receipt of 100% full and final payment for a contracted project, all customized source code, application architectures, database models, and graphic assets developed exclusively for the Client will be transferred to the Client. The Company reserves the right to showcase completed works in its portfolio and marketing case studies, with client names and confidential parameters redacted upon written request.\n          </p>"
+    },
+    {
+      "title": "9. Invoicing, Payments & Late Fees",
+      "html": "<p>\n            Invoices are due upon receipt or within seven (7) calendar days of issuance unless otherwise stipulated in the contract:\n          </p>\n          <ul>\n            <li><strong>Approved Payment Channels:</strong> Domestic Pakistani Bank Transfers (IBAN), Payoneer, Wise, and International SWIFT wire transfer.</li>\n            <li><strong>Overdue Accounts:</strong> Overdue balances exceeding 14 calendar days may result in temporary suspension of active engineering sprints, hosting deployment access, or monthly maintenance support until accounts are settled.</li>\n          </ul>"
+    },
+    {
+      "title": "10. Limitation of Liability",
+      "html": "<p>\n            To the maximum extent permitted by applicable law, in no event shall IT TechFusion Solutions, its directors, employees, or partners be liable for any indirect, incidental, special, punitive, or consequential damages (including loss of profits, data corruption, or business interruption) arising out of or related to our services. The Company's total aggregate liability under any claim shall not exceed the actual fees paid by the Client to the Company for the specific service giving rise to the claim during the three (3) months preceding the event.\n          </p>"
+    },
+    {
+      "title": "11. Governing Law & Dispute Resolution",
+      "html": "<p>\n            This Agreement shall be governed by and construed in accordance with the laws of the Islamic Republic of Pakistan. Any dispute arising out of or relating to this Agreement shall first be submitted to good-faith executive negotiation. If unresolved after thirty (30) days, the dispute shall be resolved through arbitration in Multan, Punjab, Pakistan, or an internationally recognized neutral arbitration tribunal agreed upon by both parties.\n          </p>"
+    },
+    {
+      "title": "12. Corporate Contact Information",
+      "html": "<div>\n            <p><strong>Corporate Entity:</strong> IT TechFusion Solutions</p>\n            <p><strong>Email:</strong> <a href=\"mailto:info@ittechfusionsolutions.com\">info@ittechfusionsolutions.com</a></p>\n            <p><strong>WhatsApp Direct:</strong> +92 305 6306376</p>\n            <p><strong>Corporate Headquarters:</strong> Multan, Punjab, Pakistan</p>\n          </div>"
+    }
+  ]
+}

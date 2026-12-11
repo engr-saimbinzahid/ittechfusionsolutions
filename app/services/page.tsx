@@ -19,14 +19,6 @@ export const metadata: Metadata = {
     "Explore software development, cybersecurity, cloud, AI automation and technology support services from IT TechFusion Solutions.",
 };
 
-const imagery = [
-  "card_cybersecurity",
-  "card_webdev",
-  "card_devops",
-  "card_ai_agent",
-  "card_ecommerce",
-  "card_data_analytics",
-];
 const delivery = [
   ["Discovery", "Review requirements, stakeholders and project context."],
   [
@@ -52,15 +44,12 @@ const questions = [
   ],
 ];
 
-function imageFor(slug: string, index: number) {
-  if (/security|penetration|soc|vapt|forensic/.test(slug)) return imagery[0];
-  if (/cloud|devops|server/.test(slug)) return imagery[2];
-  if (/ai|automation/.test(slug)) return imagery[3];
-  if (/shop|commerce|ecommerce/.test(slug)) return imagery[4];
-  if (/data|analytics/.test(slug)) return imagery[5];
-  return imagery[index % imagery.length];
+function imageFor(slug: string) {
+  if (/security|penetration|soc|vapt|forensic/.test(slug)) return "security";
+  if (/ai|automation|data|analytics/.test(slug)) return "automation";
+  if (/cloud|devops|server/.test(slug)) return "cloud";
+  return "commerce";
 }
-
 export default async function ServicesPage() {
   const [allServices, allPlans] = await Promise.all([
     getCatalog<ServiceRecord>("services"),
@@ -78,7 +67,7 @@ export default async function ServicesPage() {
         description="Software engineering, cybersecurity, cloud delivery and automation for businesses in Pakistan and international markets."
         image="/landing/hero_cyber_soc.webp"
       >
-        <a className="pill white" href={site + "/quote.html"}>
+        <a className="pill white" href={"/quote"}>
           Request a project quote <Arrow />
         </a>
       </InteriorHero>
@@ -89,10 +78,10 @@ export default async function ServicesPage() {
             description="Choose a capability to explore with the engineering team."
           />
           <div className="service-catalog">
-            {services.map((service, index) => (
+            {services.map((service) => (
               <article className="service-row" key={service.slug}>
                 <Image
-                  src={`/landing/${imageFor(service.slug, index)}.webp`}
+                  src={`/services/${imageFor(service.slug)}.webp`}
                   alt=""
                   width={500}
                   height={300}
@@ -199,7 +188,7 @@ export default async function ServicesPage() {
               Share the project scope and the team can discuss the next step.
             </p>
           </div>
-          <a className="pill white" href={site + "/quote.html"}>
+          <a className="pill white" href={"/quote"}>
             Request a quote <Arrow />
           </a>
         </div>

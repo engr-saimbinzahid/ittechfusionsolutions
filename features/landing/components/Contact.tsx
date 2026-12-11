@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { email, navigation, site } from "../data/content";
+import { email, navigation } from "../data/content";
 import { Arrow } from "./Arrow";
 export function Contact() {
   return (
@@ -11,9 +11,9 @@ export function Contact() {
           or join the academy?
         </h2>
         <p>Talk with our engineering and enrollment team.</p>
-        <a className="pill white" href={"mailto:" + email}>
+        <Link className="pill white" href="/contact">
           Get in touch <Arrow />
-        </a>
+        </Link>
       </section>
       <footer>
         <div className="footer-wordmark" aria-hidden="true">
@@ -35,16 +35,16 @@ export function Contact() {
           <div>
             <h3>Resources</h3>
             {[
-              ["Courses & workshops", "academy"],
-              ["Portfolio", "portfolio"],
-              ["Project inquiry", "quote"],
+              ["Request a quote", "quote"],
+              ["Careers", "careers"],
+              ["Verify a certificate", "verify-certificate"],
+              ["Privacy policy", "privacy-policy"],
+              ["Terms & conditions", "terms"],
+              ["Refund policy", "refund-policy"],
             ].map(([label, path]) => (
-              <a
-                key={path}
-                href={path === "quote" ? site + "/quote.html" : "/" + path}
-              >
+              <Link key={path} href={"/" + path}>
                 {label}
-              </a>
+              </Link>
             ))}
           </div>
           <div>

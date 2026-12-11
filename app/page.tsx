@@ -1,3 +1,4 @@
+import { Collaborations } from "@/features/collaborations/Collaborations";
 import { LandingMotion } from "@/features/landing/components/LandingMotion";
 import { Offerings } from "@/features/landing/components/Offerings";
 import { Approach } from "@/features/landing/components/Approach";
@@ -22,6 +23,7 @@ export default function Home() {
         <Approach />
         <Offerings />
         <About />
+        <Collaborations />
       </main>
       <Contact />
     </LandingMotion>

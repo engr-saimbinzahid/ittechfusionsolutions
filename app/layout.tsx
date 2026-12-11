@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./studio.css";
 
 const outfit = localFont({
   src: "../public/landing/outfit.ttf",

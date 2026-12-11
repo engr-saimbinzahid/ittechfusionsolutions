@@ -44,7 +44,7 @@ export function About() {
           </article>
         ))}
       </div>
-      <a className="pill" href={site + "/projects.html"}>
+      <a className="pill" href={"/portfolio"}>
         Explore our projects <Arrow />
       </a>
     </section>

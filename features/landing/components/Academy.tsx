@@ -26,7 +26,7 @@ export function Academy() {
             a data portfolio with guidance from practitioners. Study online or
             in Multan.
           </p>
-          <a className="pill" href={site + "/courses.html"}>
+          <a className="pill" href={"/academy"}>
             Explore courses <Arrow />
           </a>
           <div className="subnav">

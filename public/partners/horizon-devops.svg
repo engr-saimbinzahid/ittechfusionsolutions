@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" width="240" height="60">
+  <defs>
+    <linearGradient id="horizonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="10" width="40" height="40" rx="10" fill="url(#horizonGrad)"/>
+  <path d="M20 30c0-4.4 3.6-8 8-8s8 8 8 8-3.6 8-8 8-8-8-8-8z" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+  <circle cx="28" cy="30" r="3" fill="#FFFFFF"/>
+  <text x="60" y="32" font-family="'Outfit', 'Inter', sans-serif" font-weight="700" font-size="17" fill="#FFFFFF">HORIZON</text>
+  <text x="60" y="46" font-family="'Inter', sans-serif" font-weight="500" font-size="9.5" fill="#94A3B8" letter-spacing="2">DEVOPS NETWORKS</text>
+</svg>

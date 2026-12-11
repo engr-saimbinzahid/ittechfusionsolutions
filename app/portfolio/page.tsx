@@ -82,7 +82,7 @@ export default async function PortfolioPage() {
           <SectionHeading title="Explore by capability" />
           <div className="capability-links">
             {capabilityLinks.map(([title, description], index) => (
-              <a href={site + "/services.html"} key={title}>
+              <a href={"/services"} key={title}>
                 <span>0{index + 1}</span>
                 <h3>{title}</h3>
                 <p>{description}</p>
@@ -99,7 +99,7 @@ export default async function PortfolioPage() {
               Share the project context and discuss a suitable delivery path.
             </p>
           </div>
-          <a className="pill white" href={site + "/quote.html"}>
+          <a className="pill white" href={"/quote"}>
             Start a conversation
           </a>
         </div>

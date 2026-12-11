@@ -1,4 +1,5 @@
 import { Vector3 } from "three";
+import { GlobeInteraction } from "./GlobeInteraction";
 
 const tubeRadius = 24;
 const ringRadius = 78;
@@ -21,7 +22,7 @@ const particles = Array.from({ length: 56 * 12 }, (_, index) => {
 
 export function DomainGlobe() {
   return (
-    <div className="domain-globe" aria-hidden="true">
+    <GlobeInteraction>
       <svg viewBox="-112 -112 224 224">
         <g className="particle-ring">
           {particles.map(({ point, color }, index) => {
@@ -39,6 +40,6 @@ export function DomainGlobe() {
           })}
         </g>
       </svg>
-    </div>
+    </GlobeInteraction>
   );
 }

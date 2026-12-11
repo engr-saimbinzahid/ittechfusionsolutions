@@ -1,4 +1,4 @@
-import { services, site } from "../data/content";
+import { services } from "../data/content";
 import { DomainGlobe } from "./DomainGlobe";
 export function Services() {
   return (
@@ -14,7 +14,7 @@ export function Services() {
               {items.map(([name, desc]) => (
                 <div key={name}>
                   <h3>
-                    <a href={site + "/services.html"}>{name}</a>
+                    <a href={"/services"}>{name}</a>
                   </h3>
                   <p>{desc}</p>
                 </div>

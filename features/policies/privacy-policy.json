@@ -1,0 +1,42 @@
+{
+  "title": "Privacy Policy",
+  "updated": "Last updated: October 2026 · IT TechFusion Solutions (Multan, Punjab, Pakistan)",
+  "sections": [
+    {
+      "title": "1. Introduction & Commitment",
+      "html": "<p>\n            <strong>IT TechFusion Solutions</strong> (\"we\", \"our\", or \"us\"), headquartered in Multan, Punjab, Pakistan, provides IT consulting, custom software engineering, cybersecurity penetration testing, AI automation, and digital growth services to clients globally. We respect your fundamental right to data privacy and are dedicated to processing personal and corporate data transparently, securely, and in compliance with applicable international standards.\n          </p>"
+    },
+    {
+      "title": "2. Information We Collect",
+      "html": "<p>\n            Depending on how you interact with our website and digital services, we may collect and process the following categories of information:\n          </p>\n          <ul>\n            <li><strong>Contact &amp; Quotation Inquiries:</strong> Full name, corporate email address, phone number, WhatsApp contact, company name, country/location, website URL, project requirements, budget range, and uploaded technical specification documents.</li>\n            <li><strong>Technical &amp; Log Data:</strong> IP address, browser type and version, operating system, referring URL, time-stamp, and device telemetry necessary for security monitoring, DDOS prevention, and server performance diagnostics.</li>\n            <li><strong>Course Enrollment Data:</strong> Student name, educational background, contact details, and course preferences for technical courses.</li>\n          </ul>"
+    },
+    {
+      "title": "3. Purpose & Legal Basis for Processing",
+      "html": "<p>\n            We process your information exclusively for legitimate business purposes:\n          </p>\n          <ul>\n            <li>To formulate accurate technical scopes, architectural proposals, and price quotations.</li>\n            <li>To perform contractual obligations, deliver engineering code, and conduct authorized security assessments.</li>\n            <li>To issue invoices, process corporate payments, and maintain accounting records.</li>\n            <li>To safeguard our digital infrastructure against unauthorized intrusions, bot attacks, and fraudulent activity.</li>\n          </ul>"
+    },
+    {
+      "title": "4. Strict Non-Disclosure & Data Sharing",
+      "html": "<p>\n            <strong>We do not sell, rent, trade, or monetize your personal or corporate data under any circumstances.</strong>\n          </p>\n          <p>\n            We share data strictly with trusted third-party service providers bound by strict confidentiality and data protection agreements, including:\n          </p>\n          <ul>\n            <li>Secure cloud hosting and infrastructure providers (AWS, Google Cloud, DigitalOcean).</li>\n            <li>Payment and banking intermediaries for invoice settlement (Payoneer, Wise, domestic banking networks).</li>\n            <li>Transactional email and calendar communication services.</li>\n          </ul>"
+    },
+    {
+      "title": "5. International Data Transfers & Compliance (GDPR & CCPA)",
+      "html": "<p>\n            We proudly serve international clients in the United Kingdom, United States, Europe, and the Middle East:\n          </p>\n          <ul>\n            <li><strong>UK &amp; EU GDPR Alignment:</strong> For clients located in the UK and European Economic Area, we implement appropriate contractual safeguards (including Standard Contractual Clauses) to ensure that cross-border data handling satisfies the General Data Protection Regulation (GDPR) and UK Data Protection Act 2018.</li>\n            <li><strong>US &amp; California Consumer Privacy (CCPA):</strong> We respect consumer rights under state privacy statutes, offering prompt data access and opt-out mechanisms upon written request.</li>\n            <li><strong>Pakistan Data Protection Framework:</strong> We adhere to the Prevention of Electronic Crimes Act (PECA 2016) and applicable Pakistani cyber regulatory frameworks.</li>\n          </ul>"
+    },
+    {
+      "title": "6. Cybersecurity & Infrastructure Safeguards",
+      "html": "<p>\n            As a professional cybersecurity consultancy, we enforce rigorous internal security controls:\n          </p>\n          <ul>\n            <li>End-to-end TLS 1.3 encryption across all public web traffic and client portals.</li>\n            <li>Role-Based Access Control (RBAC) and mandatory Multi-Factor Authentication (MFA) across all internal repositories and cloud servers.</li>\n            <li>Air-gapped and encrypted handling of vulnerability data, penetration testing artifacts, and client credentials.</li>\n            <li>Periodic vulnerability audits and automated security patch management.</li>\n          </ul>"
+    },
+    {
+      "title": "7. Cookies & Tracking Technologies",
+      "html": "<p>\n            Our website utilizes minimal, essential cookies required for session authentication, security protection (CSRF tokens), and user interface preferences (such as your chosen currency display). We do not deploy invasive third-party ad-tracking cookies. You can manage or disable cookies via your browser settings at any time.\n          </p>"
+    },
+    {
+      "title": "8. Your Data Protection Rights",
+      "html": "<p>\n            Regardless of your geographical location, you have the right to:\n          </p>\n          <ul>\n            <li>Request a copy of any personal data we hold about you.</li>\n            <li>Request correction or updating of inaccurate personal data.</li>\n            <li>Request erasure of your personal data (\"right to be forgotten\"), subject to statutory tax and contract retention obligations.</li>\n            <li>Withdraw consent for marketing communications at any time.</li>\n          </ul>"
+    },
+    {
+      "title": "9. Contact & Data Protection Inquiries",
+      "html": "<p>\n            If you have questions regarding this Privacy Policy or wish to exercise your data protection rights, please contact our Data Governance Team:\n          </p>\n          <div>\n            <p><strong>Data Privacy Officer:</strong> IT TechFusion Solutions</p>\n            <p><strong>Email:</strong> <a href=\"mailto:info@ittechfusionsolutions.com\">info@ittechfusionsolutions.com</a></p>\n            <p><strong>WhatsApp:</strong> +92 305 6306376</p>\n            <p><strong>Physical Headquarters:</strong> Multan, Punjab, Pakistan</p>\n          </div>"
+    }
+  ]
+}

@@ -6,6 +6,8 @@ export const navigation = [
   ["Services", "/services"],
   ["Academy", "/academy"],
   ["Portfolio", "/portfolio"],
+  ["Blog", "/blog"],
+  ["Contact", "/contact"],
 ] as const;
 
 export const serviceTicker = [
@@ -51,7 +53,7 @@ export const pathways = [
     title: "Automate",
     focus: "Connected workflows",
     topics: "AI agents · Business integrations · Automation",
-    href: site + "/quote.html",
+    href: "/quote",
     action: "Discuss a project",
   },
 ] as const;
@@ -98,7 +100,7 @@ export const offerings = [
     title: "Custom software",
     description:
       "Web applications, storefronts and integrations designed around your business requirements.",
-    image: "card_webdev",
+    image: "commerce",
     details: ["Web platforms", "E-commerce", "Integrations"],
     action: "Explore engineering services",
     url: "services",
@@ -108,7 +110,7 @@ export const offerings = [
     title: "AI & workflow automation",
     description:
       "Connect business tools and reduce repetitive work with AI agents and automated workflows.",
-    image: "card_ai_agent",
+    image: "automation",
     details: ["AI agents", "Workflow design", "Business tools"],
     action: "Discuss your workflow",
     url: "quote",
@@ -118,7 +120,7 @@ export const offerings = [
     title: "Cloud & DevOps",
     description:
       "Plan and manage cloud environments, automate deployments and maintain the systems behind your applications.",
-    image: "card_devops",
+    image: "cloud",
     details: ["Cloud systems", "Delivery pipelines", "Operations"],
     action: "Explore cloud services",
     url: "services",
