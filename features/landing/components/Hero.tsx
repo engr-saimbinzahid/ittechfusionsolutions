@@ -38,7 +38,7 @@ export function Hero() {
         <h1>IT TechFusion Solutions</h1>
         <p className="tagline">Learn. Build. Grow.</p>
         <p className="intro">
-          Technology services and practical IT education.
+          Technology services and practical IT education.{" "}
           <br />
           Based in Multan, working with businesses and learners worldwide.
         </p>
