@@ -1,3 +1,4 @@
+import { PartnerRail } from "./PartnerRail";
 import Image from "next/image";
 import { getCatalog } from "@/features/landing/data/catalog";
 import { site } from "@/features/landing/data/content";
@@ -23,17 +24,13 @@ export async function Collaborations() {
   );
   if (!partners.length) return null;
   return (
-    <section className="partner-band">
+    <section className="partner-band" id="collaborations">
       <div className="container">
         <div className="partner-heading">
           <h2>Collaborations</h2>
           <a href={site + "/partners"}>Partner directory ↗</a>
         </div>
-        <div
-          className="partner-reel"
-          tabIndex={0}
-          aria-label="Collaboration partners"
-        >
+        <PartnerRail>
           {partners.map((p) => {
             const file = p.logo_url?.split("/").pop();
             return (
@@ -56,7 +53,7 @@ export async function Collaborations() {
               </a>
             );
           })}
-        </div>
+        </PartnerRail>
       </div>
     </section>
   );

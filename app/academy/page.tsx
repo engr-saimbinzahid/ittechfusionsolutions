@@ -144,7 +144,7 @@ export default async function AcademyPage() {
           </a>
         </div>
       </section>
-      <section className="section workshop-section">
+      <section id="workshops" className="section workshop-section">
         <div className="container">
           <SectionHeading
             title="Upcoming workshops"

@@ -96,7 +96,7 @@ export default function AboutPage() {
         </div>
       </section>
       <section className="section">
-        <div className="container team-intro">
+        <div id="team" className="container team-intro">
           <div>
             <SectionHeading title="Leadership and engineering disciplines" />
             <p>

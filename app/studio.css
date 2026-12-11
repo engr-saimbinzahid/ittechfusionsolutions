@@ -371,3 +371,23 @@
     transition: transform 0.18s ease-out;
   }
 }
+.fusion-form .spam-trap {
+  display: none;
+}
+.rail-controls {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+.rail-controls button {
+  border: 1px solid #8da5ba;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+}
+.rail-controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}

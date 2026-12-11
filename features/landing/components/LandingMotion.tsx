@@ -58,6 +58,17 @@ export function LandingMotion({
           });
         });
 
+        const partners = page.querySelector(".partner-reel");
+        if (partners)
+          gsap.from(partners.children, {
+            y: 12,
+            opacity: 0.65,
+            duration: 0.6,
+            stagger: 0.08,
+            ease: "power2.out",
+            scrollTrigger: { trigger: partners, start: "top 94%", once: true },
+          });
+
         const visible = new Set<Element>();
         const update = () =>
           visible.forEach((element) =>

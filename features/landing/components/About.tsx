@@ -1,23 +1,22 @@
-import { site } from "../data/content";
 import { Arrow } from "./Arrow";
 const destinations = [
   [
     "For businesses",
     "Plan a fixed-scope project or choose ongoing engineering support.",
     "View packages",
-    "packages",
+    "/services#pricing",
   ],
   [
     "For learners",
     "Find a technical course, join a practical workshop or pursue a diploma.",
     "Browse courses",
-    "courses",
+    "/academy#courses",
   ],
   [
     "For collaborators",
     "Explore technology partnerships and academic collaborations.",
     "Explore partnerships",
-    "partners",
+    "#collaborations",
   ],
 ] as const;
 export function About() {
@@ -37,7 +36,7 @@ export function About() {
           <article key={title}>
             <h3>{title}</h3>
             <p>{desc}</p>
-            <a href={site + "/" + path + ".html"}>
+            <a href={path}>
               {action}
               <Arrow />
             </a>

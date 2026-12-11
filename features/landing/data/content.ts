@@ -100,7 +100,7 @@ export const offerings = [
     title: "Custom software",
     description:
       "Web applications, storefronts and integrations designed around your business requirements.",
-    image: "commerce",
+    image: "software",
     details: ["Web platforms", "E-commerce", "Integrations"],
     action: "Explore engineering services",
     url: "services",

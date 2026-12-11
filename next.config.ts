@@ -1,12 +1,42 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    const routes = [
+      "about",
+      "services",
+      "contact",
+      "quote",
+      "blog",
+      "careers",
+      "verify-certificate",
+      "terms",
+      "privacy-policy",
+      "refund-policy",
+    ];
+    return [
+      ...routes.map((path) => ({
+        source: "/" + path + ".html",
+        destination: "/" + path,
+        permanent: true,
+      })),
+      ...Object.entries({
+        "/index.html": "/",
+        "/projects.html": "/portfolio",
+        "/courses.html": "/academy#courses",
+        "/workshops.html": "/academy#workshops",
+        "/packages.html": "/services#pricing",
+        "/team.html": "/about#team",
+        "/request-a-quote": "/quote",
+      }).map(([source, destination]) => ({
+        source,
+        destination,
+        permanent: true,
+      })),
+    ];
+  },
   async rewrites() {
     return [
-      {
-        source: "/api/inquiries",
-        destination: "https://ittechfusionsolutions.com/api/inquiries",
-      },
       {
         source: "/api/verify/:code",
         destination:

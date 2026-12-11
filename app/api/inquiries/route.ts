@@ -1,0 +1,81 @@
+import { site } from "@/features/landing/data/content";
+
+const textFields = [
+  "full_name",
+  "email",
+  "phone",
+  "inquiry_type",
+  "interest_target",
+  "message",
+  "company_name",
+  "service_required",
+  "project_budget",
+  "budget_currency",
+  "expected_deadline",
+  "project_description",
+  "file_attachment_url",
+] as const;
+export async function POST(request: Request) {
+  if (!request.headers.get("content-type")?.includes("application/json"))
+    return Response.json(
+      { success: false, error: "Expected JSON." },
+      { status: 415 },
+    );
+  const body = await request.text();
+  if (body.length > 32000)
+    return Response.json(
+      { success: false, error: "Inquiry is too long." },
+      { status: 413 },
+    );
+  let input: Record<string, unknown>;
+  try {
+    input = JSON.parse(body);
+    if (!input || typeof input !== "object" || Array.isArray(input))
+      throw Error();
+  } catch {
+    return Response.json(
+      { success: false, error: "Invalid inquiry." },
+      { status: 400 },
+    );
+  }
+  if (input.honeypot) return Response.json({ success: true });
+  const fields = Object.fromEntries(
+    textFields.map((key) => [
+      key,
+      typeof input[key] === "string" ? input[key].trim() : "",
+    ]),
+  );
+  const error =
+    fields.full_name.length < 2
+      ? "Enter your full name."
+      : !/^\S+@\S+\.\S+$/.test(fields.email)
+        ? "Enter a valid email address."
+        : !/^\+?[\d\s().-]{6,30}$/.test(fields.phone) ||
+            fields.phone.replace(/\D/g, "").length < 6
+          ? "Enter a valid phone number."
+          : fields.message.length < 10
+            ? "Please add a little more detail to your message."
+            : !fields.interest_target
+              ? "Select an inquiry topic."
+              : fields.inquiry_type === "Career Application" &&
+                  !/^https:\/\/[^\s/]+/i.test(fields.file_attachment_url)
+                ? "Include a shareable HTTPS link to your CV."
+                : "";
+  if (error) return Response.json({ success: false, error }, { status: 422 });
+  try {
+    const upstream = await fetch(site + "/api/inquiries", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(fields),
+      signal: AbortSignal.timeout(15000),
+    });
+    const result = await upstream.json();
+    if (!upstream.ok || result.success !== true) throw Error();
+    return Response.json({ success: true });
+  } catch {
+    return Response.json(
+      { success: false, error: "Delivery could not be confirmed." },
+      { status: 502 },
+    );
+  }
+}

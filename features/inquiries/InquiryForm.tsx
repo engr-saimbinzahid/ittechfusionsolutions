@@ -55,6 +55,10 @@ export function InquiryForm({
         signal: AbortSignal.timeout(20000),
       });
       const result = await response.json();
+      if (response.status === 422 && typeof result.error === "string") {
+        setStatus(result.error);
+        return;
+      }
       if (!response.ok || result.success !== true) throw new Error();
       setStatus(
         mode === "career"
@@ -72,7 +76,10 @@ export function InquiryForm({
   }
   return (
     <form className="fusion-form" onSubmit={submit}>
-      <input type="hidden" name="honeypot" value="" />
+      <label className="spam-trap" aria-hidden="true">
+        Leave blank
+        <input name="honeypot" tabIndex={-1} autoComplete="off" />
+      </label>
       <label>
         Full name
         <input
@@ -133,9 +140,18 @@ export function InquiryForm({
             Budget (optional)
             <input
               name="project_budget"
-              placeholder="Amount and currency"
+              placeholder="Estimated amount"
               maxLength={80}
             />
+          </label>
+          <label>
+            Budget currency
+            <select name="budget_currency" defaultValue="PKR">
+              <option>PKR</option>
+              <option>USD</option>
+              <option>GBP</option>
+              <option>EUR</option>
+            </select>
           </label>
           <label>
             Target date (optional)

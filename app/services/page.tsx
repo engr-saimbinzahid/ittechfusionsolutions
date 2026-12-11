@@ -46,9 +46,11 @@ const questions = [
 
 function imageFor(slug: string) {
   if (/security|penetration|soc|vapt|forensic/.test(slug)) return "security";
-  if (/ai|automation|data|analytics/.test(slug)) return "automation";
+  if (/data|analytics/.test(slug)) return "analytics";
+  if (/ai|automation/.test(slug)) return "automation";
   if (/cloud|devops|server/.test(slug)) return "cloud";
-  return "commerce";
+  if (/commerce|shop|store/.test(slug)) return "commerce";
+  return "software";
 }
 export default async function ServicesPage() {
   const [allServices, allPlans] = await Promise.all([
@@ -109,7 +111,7 @@ export default async function ServicesPage() {
           )}
         </div>
       </section>
-      <section className="section pricing-section">
+      <section id="pricing" className="section pricing-section">
         <div className="container">
           <SectionHeading
             title="Ongoing support and monthly plans"
