@@ -1,0 +1,105 @@
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: max(1rem, env(safe-area-inset-top))
+    max(1.25rem, env(safe-area-inset-right))
+    max(1.25rem, env(safe-area-inset-bottom))
+    max(1.25rem, env(safe-area-inset-left));
+  border: 0;
+  background:
+    radial-gradient(ellipse at 100% 0%, #174569, transparent 55%), #081423;
+  color: #f2f7fc;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  --cursor-tone: bright;
+}
+.dialog::backdrop {
+  background: #081423;
+}
+:global(html:has(#mobile-menu[open])) {
+  overflow: hidden;
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 auto clamp(1.4rem, 4vh, 3rem);
+  max-width: 38rem;
+}
+.top h2 {
+  font-size: 1.1rem;
+  font-weight: 640;
+  letter-spacing: -0.01em;
+}
+.close {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid #7f9bb1;
+  border-radius: 50%;
+}
+.links {
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid #7f9bb14d;
+}
+.links li + li {
+  border-top: 1px solid #7f9bb14d;
+}
+.links li > a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 46px;
+  padding: clamp(0.55rem, 1.7vh, 1rem) 0.2rem;
+  font-size: clamp(1.5rem, 6.3vw, 2.5rem);
+  font-weight: 550;
+  line-height: 1.08;
+}
+.links a svg {
+  flex: 0 0 auto;
+  color: #a7cce6;
+}
+.links a[aria-current="page"] {
+  color: #a8dcff;
+}
+.links a:is(:hover, :focus-visible),
+.close:is(:hover, :focus-visible) {
+  background: #1b3650;
+}
+.links li.quote {
+  border: 0;
+  margin-top: 1rem;
+}
+.quote > a {
+  width: fit-content;
+}
+.links .quote a {
+  justify-content: center;
+  padding-inline: 1rem;
+  border: 1px solid #93c3e6;
+  border-radius: 99px;
+  font-size: 1rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] .links li {
+    animation: link-in 350ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+}
+@keyframes link-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}

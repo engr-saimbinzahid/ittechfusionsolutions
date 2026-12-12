@@ -687,8 +687,7 @@ footer {
 .sectionhead + .capability-links {
   margin-top: 2.6rem;
 }
-.about-story > div > p,
-.team-intro > div > p {
+.about-story > div > p {
   max-width: 62ch;
   color: var(--muted);
   line-height: 1.8;
@@ -747,23 +746,6 @@ footer {
   color: var(--muted);
   line-height: 1.65;
   margin: 0.4rem 0 1rem;
-}
-.team-intro {
-  display: grid;
-  grid-template-columns: 1fr 0.75fr;
-  gap: clamp(2rem, 7vw, 7rem);
-  align-items: center;
-}
-.discipline-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  border-top: 1px solid #c8d0d9;
-}
-.discipline-list li {
-  padding: 0.95rem 0.2rem;
-  border-bottom: 1px solid #c8d0d9;
-  font-weight: 540;
 }
 .collaboration-band {
   padding: clamp(3rem, 7vw, 6rem) 0;
@@ -1139,13 +1121,9 @@ footer {
     font-size: clamp(2.65rem, 11vw, 4rem);
   }
   .editorial-grid,
-  .team-intro,
   .learning-formats,
   .capability-links {
     grid-template-columns: 1fr;
-  }
-  .team-intro {
-    gap: 2rem;
   }
   .service-catalog,
   .course-grid,
@@ -1219,20 +1197,6 @@ footer {
   }
   .links {
     display: none;
-    position: absolute;
-    top: calc(100% + 6px);
-    left: 0;
-    right: 0;
-    background: #08131f;
-    border-radius: 16px;
-    padding: 0.8rem;
-  }
-  .links.open {
-    display: grid;
-    gap: 0;
-  }
-  .links a {
-    padding: 0.7rem;
   }
   .hero {
     min-height: 0;
@@ -1262,25 +1226,65 @@ footer {
   :root {
     --nav-height: 70px;
   }
+  .hero {
+    min-height: 100svh;
+  }
   .hero h1 {
-    font-size: clamp(1.75rem, 6.8vw, 2.6rem);
+    font-size: clamp(1.85rem, 7.5vw, 2.85rem);
+    line-height: 1.12;
   }
   .heroinner {
-    padding-top: 8rem;
+    padding-block: 7.75rem 4rem;
+  }
+  .hero .tagline {
+    margin-block: 0.65rem 0.85rem;
   }
   .pathways {
     grid-template-columns: 1fr;
-    max-width: 390px;
+    max-width: 450px;
     gap: 0.8rem;
-    margin-top: 1.25rem;
+    margin-top: 1.45rem;
   }
   .pathway {
-    min-height: 217px;
-    padding: 1.35rem 1.05rem 1rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: center;
+    gap: 0.4rem 0.65rem;
+    min-height: 88px;
+    padding: 0.8rem 0.85rem;
+    border-radius: 12px;
+    text-align: left;
+  }
+  .pathway .category,
+  .pathway .topics {
+    display: none;
   }
   .pathway h2 {
-    font-size: 2.15rem;
-    margin-top: 0.8rem;
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+    font-size: clamp(1.45rem, 6vw, 1.85rem);
+  }
+  .pathway strong {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 0.72rem;
+    letter-spacing: 0.045em;
+  }
+  .pathway a {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    gap: 0.3rem;
+    width: auto;
+    min-height: 44px;
+    margin: 0;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.8125rem;
+    text-align: center;
+  }
+  .pathway a svg {
+    flex: 0 0 auto;
+    width: 14px;
   }
   .intro br {
     display: none;

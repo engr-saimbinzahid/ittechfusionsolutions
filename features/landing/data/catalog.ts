@@ -33,6 +33,8 @@ export interface PackagePlan {
   price_pkr: number;
   billing_period: string;
   tagline: string;
+  features?: string[];
+  is_starting_from?: number | boolean;
   is_published: number;
 }
 

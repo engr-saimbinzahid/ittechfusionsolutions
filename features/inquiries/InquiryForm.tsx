@@ -1,6 +1,7 @@
 "use client";
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import { formatPlanPrice, type QuotePlan } from "./plan-summary";
 export type InquiryMode = "contact" | "quote" | "career";
 const interests = [
   "General inquiry",
@@ -10,6 +11,12 @@ const interests = [
 ];
 const services = [
   "Software development",
+  "WordPress Development",
+  "WooCommerce Development",
+  "Shopify Development",
+  "UK TikTok Management",
+  "YouTube Growth Services",
+  "Monthly Retainer Interest",
   "Cybersecurity",
   "Cloud & DevOps",
   "AI & automation",
@@ -20,12 +27,21 @@ const services = [
 export function InquiryForm({
   mode,
   role,
+  initialPlan = "",
+  plans = [],
 }: {
   mode: InquiryMode;
   role?: string;
+  initialPlan?: string;
+  plans?: QuotePlan[];
 }) {
   const [pending, setPending] = useState(false);
   const [status, setStatus] = useState("");
+  const [planSlug, setPlanSlug] = useState(initialPlan);
+  const initialService = initialPlan ? "Monthly Retainer Interest" : "";
+  const [service, setService] = useState(initialService);
+  const [delivered, setDelivered] = useState(false);
+  const selected = plans.find((plan) => plan.slug === planSlug);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending) return;
@@ -35,6 +51,7 @@ export function InquiryForm({
     );
     const target = role || values.interest_target;
     setPending(true);
+    setDelivered(false);
     setStatus("");
     try {
       const response = await fetch("/api/inquiries", {
@@ -65,7 +82,10 @@ export function InquiryForm({
           ? "Your application has been received."
           : "Your inquiry has been received.",
       );
+      setDelivered(mode === "quote");
       form.reset();
+      setPlanSlug(initialPlan);
+      setService(initialService);
     } catch {
       setStatus(
         "Delivery could not be confirmed. Please try again or email info@ittechfusionsolutions.com.",
@@ -80,6 +100,49 @@ export function InquiryForm({
         Leave blank
         <input name="honeypot" tabIndex={-1} autoComplete="off" />
       </label>
+      {mode === "quote" && plans.length > 0 && (
+        <>
+          <label className="wide">
+            Monthly support plan
+            <select
+              name="package_slug"
+              value={planSlug}
+              onChange={(event) => {
+                const nextPlan = event.target.value;
+                setPlanSlug(nextPlan);
+                if (!service && nextPlan)
+                  setService("Monthly Retainer Interest");
+                if (!nextPlan && service === "Monthly Retainer Interest")
+                  setService("");
+              }}
+            >
+              <option value="">None — one-time project</option>
+              {plans.map((plan) => (
+                <option value={plan.slug} key={plan.slug}>
+                  {plan.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          {selected && (
+            <div className="quote-plan-note wide">
+              <strong>
+                {selected.name} plan · {formatPlanPrice(selected)}
+              </strong>
+              {!!selected.features?.length && (
+                <details className="plan-features">
+                  <summary>What’s included</summary>
+                  <ul>
+                    {selected.features.map((feature) => (
+                      <li key={feature}>{feature}</li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+            </div>
+          )}
+        </>
+      )}
       <label>
         Full name
         <input
@@ -124,7 +187,12 @@ export function InquiryForm({
       {mode !== "career" && (
         <label>
           {mode === "quote" ? "Service required" : "Inquiry topic"}
-          <select name="interest_target" required defaultValue="">
+          <select
+            name="interest_target"
+            required
+            value={service}
+            onChange={(event) => setService(event.target.value)}
+          >
             <option disabled value="">
               Select an option
             </option>
@@ -136,6 +204,50 @@ export function InquiryForm({
       )}
       {mode === "quote" && (
         <>
+          <label>
+            Country
+            <select name="country" defaultValue="Pakistan" required>
+              {[
+                "Pakistan",
+                "United Kingdom",
+                "United States",
+                "United Arab Emirates",
+                "Saudi Arabia",
+                "Canada",
+                "Australia",
+                "Germany",
+                "International Other",
+              ].map((country) => (
+                <option key={country}>{country}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Existing website or store (optional)
+            <input
+              name="website_url"
+              type="url"
+              placeholder="https://"
+              maxLength={2000}
+            />
+          </label>
+          <label>
+            Preferred contact method
+            <select name="contact_method" defaultValue="WhatsApp">
+              <option>WhatsApp</option>
+              <option>Email</option>
+              <option>Scheduled Video Call</option>
+            </select>
+          </label>
+          <label>
+            Specification or file link (optional)
+            <input
+              name="file_attachment_url"
+              type="url"
+              placeholder="https://"
+              maxLength={2000}
+            />
+          </label>
           <label>
             Budget (optional)
             <input
@@ -187,10 +299,26 @@ export function InquiryForm({
         />
       </label>
       <div className="wide">
-        <p className="form-note">
-          See how we handle your details in our{" "}
-          <Link href="/privacy-policy">privacy policy</Link>.
-        </p>
+        {mode === "quote" ? (
+          <div className="quote-consent form-note">
+            <label>
+              <input
+                type="checkbox"
+                name="privacy_consent"
+                value="yes"
+                required
+              />
+              I agree that IT TechFusion Solutions can review my request and
+              contact me about it.
+            </label>
+            <Link href="/privacy-policy">Privacy policy</Link>
+          </div>
+        ) : (
+          <p className="form-note">
+            See how we handle your details in our{" "}
+            <Link href="/privacy-policy">privacy policy</Link>.
+          </p>
+        )}
         <button className="fusion-button" disabled={pending}>
           {pending
             ? "Sending…"
@@ -202,6 +330,11 @@ export function InquiryForm({
           <span aria-hidden="true">↗</span>
         </button>
         <p role="status">{status}</p>
+        {delivered && (
+          <a className="textlink" href="https://wa.me/923056306376">
+            Follow up on WhatsApp ↗
+          </a>
+        )}
       </div>
     </form>
   );

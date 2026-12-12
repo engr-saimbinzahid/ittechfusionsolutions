@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { getPublishedPlans } from "@/features/inquiries/plans";
+import { formatPlanPrice } from "@/features/inquiries/plan-summary";
 import {
   InteriorHero,
   InteriorLayout,
   SectionHeading,
 } from "@/features/landing/components/InteriorLayout";
 import { Arrow } from "@/features/landing/components/Arrow";
-import {
-  PackagePlan,
-  ServiceRecord,
-  getCatalog,
-} from "@/features/landing/data/catalog";
+import { ServiceRecord, getCatalog } from "@/features/landing/data/catalog";
 import { site } from "@/features/landing/data/content";
 
 export const metadata: Metadata = {
@@ -61,14 +60,11 @@ const illustratedServices = new Set([
 ]);
 
 export default async function ServicesPage() {
-  const [allServices, allPlans] = await Promise.all([
+  const [allServices, plans] = await Promise.all([
     getCatalog<ServiceRecord>("services"),
-    getCatalog<PackagePlan>("packages"),
+    getPublishedPlans(),
   ]);
   const services = allServices.filter((item) => item.is_active === 1);
-  const plans = allPlans
-    .filter((item) => item.is_published === 1)
-    .sort((a, b) => a.price_pkr - b.price_pkr);
 
   return (
     <InteriorLayout>
@@ -136,24 +132,32 @@ export default async function ServicesPage() {
                     <p>{plan.tagline}</p>
                   </div>
                   <p className="plan-price">
-                    <strong>
-                      PKR {plan.price_pkr.toLocaleString("en-PK")}
-                    </strong>
-                    <span> / {plan.billing_period}</span>
+                    <strong>{formatPlanPrice(plan)}</strong>
                   </p>
-                  <a
-                    href={site + "/packages.html#" + plan.slug}
-                    aria-label={`View ${plan.name} package details`}
+                  <Link
+                    className="plan-cta"
+                    href={{ pathname: "/quote", query: { package: plan.slug } }}
+                    aria-label={`Choose ${plan.name} plan`}
                   >
-                    <Arrow diagonal />
-                  </a>
+                    Choose plan <Arrow diagonal />
+                  </Link>
+                  {Boolean(plan.features?.length) && (
+                    <details className="plan-features">
+                      <summary>What’s included</summary>
+                      <ul>
+                        {plan.features?.map((feature) => (
+                          <li key={feature}>{feature}</li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
                 </article>
               ))}
             </div>
           ) : (
             <p className="catalog-empty">
               Current monthly package details are unavailable.{" "}
-              <a href={site + "/packages.html"}>See current packages</a>.
+              <Link href="/quote">Ask about available plans</Link>.
             </p>
           )}
           <p className="pricing-note">

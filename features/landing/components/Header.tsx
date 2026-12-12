@@ -2,16 +2,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { navigation, serviceTicker } from "../data/content";
 import { Arrow } from "./Arrow";
+import { MobileMenu } from "./MobileMenu";
 
 export function Header() {
-  const [open, setOpen] = useState(false);
   const [activeAnnouncement, setActiveAnnouncement] = useState(0);
   const [announcementPaused, setAnnouncementPaused] = useState(false);
   const [showAnnouncement, setShowAnnouncement] = useState(true);
-  const toggle = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -33,15 +32,7 @@ export function Header() {
   }, []);
 
   return (
-    <header
-      className="mast"
-      onKeyDown={(event) => {
-        if (event.key === "Escape" && open) {
-          setOpen(false);
-          toggle.current?.focus();
-        }
-      }}
-    >
+    <header className="mast">
       <div
         className={showAnnouncement ? "announcement" : "announcement is-hidden"}
         role="region"
@@ -79,7 +70,6 @@ export function Header() {
           className="brand"
           href="/"
           aria-label="IT TechFusion Solutions home"
-          onClick={() => setOpen(false)}
         >
           <Image
             src="/brand/it-techfusion-logo.png"
@@ -89,39 +79,13 @@ export function Header() {
             priority
           />
         </Link>
-        <button
-          ref={toggle}
-          className="menutoggle"
-          aria-expanded={open}
-          aria-controls="primary"
-          onClick={() => setOpen(!open)}
-        >
-          <span className="sr-only">{open ? "Close" : "Menu"}</span>
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            aria-hidden="true"
-          >
-            <path
-              d={open ? "m5 5 14 14M19 5 5 19" : "M2 5h20M2 12h20M2 19h20"}
-            />
-          </svg>
-        </button>
-        <nav
-          aria-label="Main"
-          id="primary"
-          className={open ? "links open" : "links"}
-        >
+        <MobileMenu pathname={pathname} />
+        <nav aria-label="Main" className="links">
           {navigation.map(([name, url]) => (
             <Link
               key={name}
               href={url}
               aria-current={pathname === url ? "page" : undefined}
-              onClick={() => setOpen(false)}
             >
               {name}
             </Link>

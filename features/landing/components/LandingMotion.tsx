@@ -42,11 +42,11 @@ export function LandingMotion({
         }
 
         const groups = page.querySelectorAll(
-          ".editorial-grid, .learning-formats, .capability-links, .plan-list, .faq-list, .workshop-list, .policy-grid nav, #openings",
+          ".editorial-grid, .learning-formats, .capability-links, .plan-list, .faq-list, .workshop-list, .policy-grid nav, #openings, [data-team-roster]",
         );
         groups.forEach((group) => {
           const items = Array.from(group.children).filter((item) =>
-            item.matches("article, details, a"),
+            item.matches("article, details, a, li"),
           );
           if (!items.length) return;
           ScrollTrigger.batch(items, {

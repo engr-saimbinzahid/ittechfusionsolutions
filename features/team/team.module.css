@@ -1,0 +1,73 @@
+.section {
+  background: #edf2f6;
+}
+.intro {
+  max-width: 56ch;
+  color: var(--muted);
+  margin-block: 0.65rem 2rem;
+}
+.roster {
+  border-top: 1px solid #bdccd8;
+}
+.roster li {
+  display: grid;
+  grid-template-columns: clamp(4.5rem, 10vw, 7rem) minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 2.25rem);
+  align-items: start;
+  padding-block: 1.45rem;
+  border-bottom: 1px solid #bdccd8;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #dce7f0;
+  color: #244763;
+  font-size: clamp(1.4rem, 3vw, 2.1rem);
+  font-weight: 650;
+}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+.roster h3 {
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  font-weight: 630;
+}
+.role {
+  margin-top: 0.25rem;
+  color: #245274;
+  font-weight: 570;
+}
+.bio {
+  max-width: 66ch;
+  margin-top: 0.55rem;
+  color: var(--muted);
+}
+.disciplines {
+  margin-top: 2.75rem;
+}
+.disciplines h3 {
+  font-size: 1.45rem;
+  font-weight: 620;
+}
+.disciplines ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: 0 1.5rem;
+  margin-top: 0.9rem;
+}
+.disciplines li {
+  padding-block: 0.9rem;
+  border-top: 1px solid #bdccd8;
+}
+.disciplines h4 {
+  font-weight: 620;
+}
+.disciplines p {
+  color: var(--muted);
+}

@@ -357,10 +357,6 @@
   .studio-copy address {
     overflow-wrap: anywhere;
   }
-  .links.open {
-    max-height: 70svh;
-    overflow-y: auto;
-  }
 }
 .globe-plane {
   width: 100%;
@@ -437,5 +433,73 @@
 @media (prefers-reduced-motion: reduce) {
   .rail-controls .rail-pause {
     display: none;
+  }
+}
+
+.plan-list article > .plan-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: auto;
+  min-height: 44px;
+  gap: 0.5rem;
+  padding-inline: 0.9rem;
+  border-radius: 99px;
+  white-space: nowrap;
+  font-size: 0.875rem;
+}
+.plan-features {
+  grid-column: 1 / -1;
+  color: #42566a;
+  font-size: 0.9rem;
+}
+.plan-features summary {
+  cursor: pointer;
+  width: fit-content;
+  padding-block: 0.35rem;
+  font-weight: 600;
+}
+.plan-features ul {
+  list-style: disc;
+  padding-inline-start: 1.2rem;
+  margin-block: 0.35rem 0.65rem;
+}
+.quote-plan-note {
+  padding: 0.85rem 1rem;
+  border: 1px solid #b3c6d5;
+  border-radius: 8px;
+  background: #e8f0f6;
+  color: #1d3d56;
+}
+.studio-panel > .quote-plan-note {
+  margin-bottom: 1rem;
+}
+.fusion-form .quote-consent label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+.fusion-form .quote-consent input {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.18rem;
+}
+.quote-consent a {
+  display: inline-block;
+  margin: 0.25rem 0 0 1.6rem;
+}
+@media (max-width: 420px) {
+  .plan-list article {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plan-list article > .plan-cta {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+  }
+  .plan-list article > .plan-cta svg {
+    width: 14px;
   }
 }

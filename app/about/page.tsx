@@ -6,11 +6,8 @@ import {
   InteriorLayout,
   SectionHeading,
 } from "@/features/landing/components/InteriorLayout";
-import {
-  chiefExecutive,
-  coFounder,
-  site,
-} from "@/features/landing/data/content";
+import { site } from "@/features/landing/data/content";
+import { TeamSection } from "@/features/team/TeamSection";
 
 export const metadata: Metadata = {
   title: "About IT TechFusion Solutions | Multan, Pakistan",
@@ -18,13 +15,6 @@ export const metadata: Metadata = {
     "Learn about IT TechFusion Solutions, its technology services, practical education, leadership and roots in Multan.",
 };
 
-const disciplines = [
-  "Software engineering",
-  "Cybersecurity operations",
-  "Cloud & DevOps",
-  "AI & automation",
-  "Technical education",
-];
 const principles = [
   [
     "Learn through practice",
@@ -99,31 +89,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-      <section className="section">
-        <div id="team" className="container team-intro">
-          <div>
-            <SectionHeading title="Leadership and engineering disciplines" />
-            <p>
-              {chiefExecutive.name}, {chiefExecutive.role}, leads IT TechFusion
-              Solutions across technology services and practical IT education.{" "}
-              {coFounder.name} is also a {coFounder.role.toLowerCase()}.
-            </p>
-            <p>
-              Its published team directory covers software development,
-              cybersecurity, technical instruction, AI and automation, and cloud
-              infrastructure.
-            </p>
-            <Link className="textlink" href={site + "/team.html"}>
-              Meet the team <span aria-hidden="true">↗</span>
-            </Link>
-          </div>
-          <ul className="discipline-list">
-            {disciplines.map((name) => (
-              <li key={name}>{name}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <TeamSection />
       <section className="collaboration-band">
         <div className="container collaboration-copy">
           <div>

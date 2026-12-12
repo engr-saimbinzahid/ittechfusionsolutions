@@ -1,9 +1,16 @@
 import { RevealTitle } from "@/features/landing/components/RevealTitle";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { InteriorLayout } from "@/features/landing/components/InteriorLayout";
 import { InquiryForm } from "./InquiryForm";
 import { SocialLinks } from "@/features/landing/components/SocialLinks";
-export function InquiryPage({ quote = false }: { quote?: boolean }) {
+export function InquiryPage({
+  quote = false,
+  children,
+}: {
+  quote?: boolean;
+  children?: ReactNode;
+}) {
   return (
     <InteriorLayout>
       <section
@@ -42,7 +49,7 @@ export function InquiryPage({ quote = false }: { quote?: boolean }) {
           </div>
           <div className="studio-panel">
             <h2>{quote ? "Your project brief" : "Send a message"}</h2>
-            <InquiryForm mode={quote ? "quote" : "contact"} />
+            {children ?? <InquiryForm mode="contact" />}
           </div>
         </div>
       </section>

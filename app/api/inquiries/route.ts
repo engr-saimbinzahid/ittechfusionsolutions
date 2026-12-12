@@ -1,3 +1,4 @@
+import { getPublishedPlans } from "@/features/inquiries/plans";
 import { site } from "@/features/landing/data/content";
 
 const textFields = [
@@ -8,6 +9,9 @@ const textFields = [
   "interest_target",
   "message",
   "company_name",
+  "country",
+  "website_url",
+  "contact_method",
   "service_required",
   "project_budget",
   "budget_currency",
@@ -45,6 +49,9 @@ export async function POST(request: Request) {
       typeof input[key] === "string" ? input[key].trim() : "",
     ]),
   );
+  const quote = fields.inquiry_type === "Project Quote Request";
+  const packageSlug =
+    typeof input.package_slug === "string" ? input.package_slug.trim() : "";
   const error =
     fields.full_name.length < 2
       ? "Enter your full name."
@@ -62,11 +69,36 @@ export async function POST(request: Request) {
                 ? "Include a shareable HTTPS link to your CV."
                 : "";
   if (error) return Response.json({ success: false, error }, { status: 422 });
+  if (quote && input.privacy_consent !== "yes") {
+    return Response.json(
+      {
+        success: false,
+        error: "Please agree to be contacted about your quote.",
+      },
+      { status: 422 },
+    );
+  }
+  const plan =
+    quote && packageSlug
+      ? (await getPublishedPlans()).find((item) => item.slug === packageSlug)
+      : undefined;
+  if (quote && packageSlug && !plan) {
+    return Response.json(
+      {
+        success: false,
+        error: "That plan is unavailable. Please choose a current plan.",
+      },
+      { status: 422 },
+    );
+  }
   try {
     const upstream = await fetch(site + "/api/inquiries", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(fields),
+      body: JSON.stringify({
+        ...fields,
+        monthly_package_interest: plan ? `${plan.name} Package` : undefined,
+      }),
       signal: AbortSignal.timeout(15000),
     });
     const result = await upstream.json();
