@@ -484,7 +484,7 @@ h2 em {
   padding: clamp(3.5rem, 7vw, 6.5rem) 1rem;
   text-align: center;
   border-radius: 18px;
-  background: linear-gradient(120deg, #0a283f, #040a11 63%);
+  background: #071221;
   color: white;
 }
 .contactbox p {
@@ -1443,16 +1443,20 @@ footer {
   isolation: isolate;
   overflow: hidden;
 }
-.contactbox::before,
 footer::before {
   content: "";
   position: absolute;
   pointer-events: none;
   z-index: -1;
 }
-.contactbox::before {
-  inset: -11%;
+.contactbox::after {
+  content: "";
+  position: absolute;
+  inset: -6% -4%;
+  z-index: -1;
+  pointer-events: none;
   background: url(/landing/waves.svg) center / 100% 100% no-repeat;
+  opacity: 0.68;
 }
 footer::before {
   inset: -25%;
@@ -1466,14 +1470,14 @@ footer::before {
     transform-origin: 0 0;
     animation: particle-orbit 34s linear infinite paused;
   }
-  .contactbox::before {
-    animation: wave-drift 9s ease-in-out infinite alternate paused;
+  .contactbox::after {
+    animation: contact-wave-sway 10s ease-in-out infinite alternate paused;
   }
   footer::before {
     animation: footer-light 12s ease-in-out infinite alternate paused;
   }
   .domain-globe[data-animating] .particle-ring,
-  .contactbox[data-animating]::before,
+  .contactbox[data-animating]::after,
   footer[data-animating]::before {
     animation-play-state: running;
   }
@@ -1483,12 +1487,12 @@ footer::before {
     transform: rotate(360deg);
   }
 }
-@keyframes wave-drift {
+@keyframes contact-wave-sway {
   from {
-    transform: translate(-3%, 2%) rotate(-2deg);
+    transform: translate3d(-3%, 6%, 0) rotate(-4deg) scale(1.08);
   }
   to {
-    transform: translate(3%, -2%) rotate(2deg);
+    transform: translate3d(3%, -7%, 0) rotate(5deg) scale(1.12);
   }
 }
 @keyframes footer-light {
@@ -1559,12 +1563,24 @@ footer::before {
 
 .home-leadership {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 1rem 1.5rem;
   margin-top: 3rem;
   padding: 1.5rem 0.25rem;
   border-block: 1px solid #c5d2de;
+}
+
+.leadership-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 1.25rem;
+}
+.leadership-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
 }
 
 .leadership-monogram {
@@ -1599,12 +1615,13 @@ footer::before {
 }
 
 @media (max-width: 620px) {
-  .home-leadership {
-    grid-template-columns: auto 1fr;
+  .home-leadership,
+  .leadership-list {
+    grid-template-columns: 1fr;
     align-items: start;
   }
 
   .home-leadership .textlink {
-    grid-column: 2;
+    margin-left: 4.5rem;
   }
 }

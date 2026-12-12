@@ -96,3 +96,41 @@
     transition: translate 0.24s cubic-bezier(0.16, 1, 0.3, 1);
   }
 }
+
+.cursor-trail {
+  display: none;
+}
+
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cursor-trail {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    overflow: clip;
+    pointer-events: none;
+  }
+
+  .cursor-trail svg {
+    position: absolute;
+    overflow: visible;
+  }
+}
+
+:is(
+  .hero,
+  .interior-hero,
+  .studio-surface,
+  .contactbox,
+  .partner-band,
+  .collaboration-band,
+  .diploma-banner,
+  .mast,
+  footer
+) {
+  --cursor-tone: bright;
+}
+
+:is(.studio-panel, .pill.white, .hero .pathway a) {
+  --cursor-tone: dark;
+}

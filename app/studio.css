@@ -418,9 +418,6 @@
   border-radius: 99px;
   font-size: 0.85rem;
 }
-.cursor-glow {
-  display: none;
-}
 @media (prefers-reduced-motion: no-preference) {
   .contact-surface::before {
     animation: contact-light 12s ease-in-out infinite alternate paused;
@@ -435,29 +432,6 @@
   }
   to {
     transform: translate3d(10%, -7%, 0) rotate(8deg);
-  }
-}
-@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .cursor-glow {
-    display: block;
-    position: fixed;
-    z-index: 6;
-    inset: 0 auto auto 0;
-    width: 240px;
-    height: 240px;
-    border-radius: 50%;
-    opacity: 0;
-    pointer-events: none;
-    background: radial-gradient(
-      circle,
-      #73b9f135,
-      #63a0e915 36%,
-      transparent 70%
-    );
-    transition: opacity 0.25s ease;
-  }
-  .cursor-glow[data-active] {
-    opacity: 1;
   }
 }
 @media (prefers-reduced-motion: reduce) {
