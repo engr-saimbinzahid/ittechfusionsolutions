@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { Suspense } from "react";
 import sanitize from "sanitize-html";
 import {
   InteriorLayout,
@@ -43,7 +44,25 @@ export async function generateMetadata({ params }: Props) {
     description: p?.excerpt,
   };
 }
-export default async function Article({ params }: Props) {
+export default function ArticlePage({ params }: Props) {
+  return (
+    <InteriorLayout>
+      <Suspense
+        fallback={
+          <section className="interior-hero">
+            <div className="container" role="status">
+              Loading article…
+            </div>
+          </section>
+        }
+      >
+        <ArticleContent params={params} />
+      </Suspense>
+    </InteriorLayout>
+  );
+}
+
+async function ArticleContent({ params }: Props) {
   const p = await article((await params).slug);
   if (!p) notFound();
   const body = sanitize(p.content, {
@@ -69,7 +88,7 @@ export default async function Article({ params }: Props) {
     allowedSchemes: ["https", "http", "mailto"],
   });
   return (
-    <InteriorLayout>
+    <>
       <InteriorHero
         title={p.title}
         description={p.excerpt}
@@ -85,6 +104,6 @@ export default async function Article({ params }: Props) {
         </p>
         <div dangerouslySetInnerHTML={{ __html: body }} />
       </article>
-    </InteriorLayout>
+    </>
   );
 }

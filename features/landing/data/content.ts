@@ -1,11 +1,18 @@
 export const site = "https://ittechfusionsolutions.com";
 export const email = "info@ittechfusionsolutions.com";
-export const leadership = {
+export const chiefExecutive = {
   name: "Mehwish Saleem",
   role: "CEO & Co-Founder",
   initials: "MS",
   description:
     "Leads IT TechFusion Solutions across software engineering, practical IT education, and cybersecurity.",
+} as const;
+
+// Company LinkedIn roster confirms the affiliation, and SignalHire lists the co-founder title.
+export const coFounder = {
+  name: "Sehrish Ansari",
+  role: "Co-Founder",
+  initials: "SA",
 } as const;
 
 export const navigation = [

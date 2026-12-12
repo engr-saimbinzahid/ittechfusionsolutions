@@ -6,7 +6,11 @@ import {
   InteriorLayout,
   SectionHeading,
 } from "@/features/landing/components/InteriorLayout";
-import { leadership, site } from "@/features/landing/data/content";
+import {
+  chiefExecutive,
+  coFounder,
+  site,
+} from "@/features/landing/data/content";
 
 export const metadata: Metadata = {
   title: "About IT TechFusion Solutions | Multan, Pakistan",
@@ -100,8 +104,9 @@ export default function AboutPage() {
           <div>
             <SectionHeading title="Leadership and engineering disciplines" />
             <p>
-              {leadership.name}, {leadership.role}, leads IT TechFusion
-              Solutions across technology services and practical IT education.
+              {chiefExecutive.name}, {chiefExecutive.role}, leads IT TechFusion
+              Solutions across technology services and practical IT education.{" "}
+              {coFounder.name} is also a {coFounder.role.toLowerCase()}.
             </p>
             <p>
               Its published team directory covers software development,
