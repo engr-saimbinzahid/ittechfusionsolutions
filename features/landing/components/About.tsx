@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { leadership } from "../data/content";
 import { Arrow } from "./Arrow";
 const destinations = [
   [
@@ -46,6 +48,19 @@ export function About() {
       <a className="pill" href={"/portfolio"}>
         Explore our projects <Arrow />
       </a>
+      <section className="home-leadership" aria-label="Company leadership">
+        <span className="leadership-monogram" aria-hidden="true">
+          {leadership.initials}
+        </span>
+        <div>
+          <h3>{leadership.name}</h3>
+          <p className="leadership-role">{leadership.role}</p>
+          <p>{leadership.description}</p>
+        </div>
+        <Link className="textlink" href="/about#team">
+          Meet the team <Arrow diagonal />
+        </Link>
+      </section>
     </section>
   );
 }

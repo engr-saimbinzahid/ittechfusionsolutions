@@ -6,7 +6,7 @@ import {
   InteriorLayout,
   SectionHeading,
 } from "@/features/landing/components/InteriorLayout";
-import { site } from "@/features/landing/data/content";
+import { leadership, site } from "@/features/landing/data/content";
 
 export const metadata: Metadata = {
   title: "About IT TechFusion Solutions | Multan, Pakistan",
@@ -100,8 +100,8 @@ export default function AboutPage() {
           <div>
             <SectionHeading title="Leadership and engineering disciplines" />
             <p>
-              Founder and CEO Mehwish Saleem leads IT TechFusion Solutions
-              across technology services and practical IT education.
+              {leadership.name}, {leadership.role}, leads IT TechFusion
+              Solutions across technology services and practical IT education.
             </p>
             <p>
               Its published team directory covers software development,

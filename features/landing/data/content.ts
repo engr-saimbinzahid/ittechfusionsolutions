@@ -1,5 +1,13 @@
 export const site = "https://ittechfusionsolutions.com";
 export const email = "info@ittechfusionsolutions.com";
+export const leadership = {
+  name: "Mehwish Saleem",
+  role: "CEO & Co-Founder",
+  initials: "MS",
+  description:
+    "Leads IT TechFusion Solutions across software engineering, practical IT education, and cybersecurity.",
+} as const;
+
 export const navigation = [
   ["Home", "/"],
   ["About", "/about"],

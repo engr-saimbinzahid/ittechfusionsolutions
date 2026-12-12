@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { email, navigation } from "../data/content";
 import { Arrow } from "./Arrow";
+import { SocialLinks } from "./SocialLinks";
 export function Contact() {
   return (
     <>
@@ -14,6 +15,7 @@ export function Contact() {
         <Link className="pill white" href="/contact">
           Get in touch <Arrow />
         </Link>
+        <SocialLinks />
       </section>
       <footer>
         <div className="footer-wordmark" aria-hidden="true">
@@ -53,6 +55,9 @@ export function Contact() {
             <a href="tel:+923056306376">+92 305 6306376</a>
             <a href="https://wa.me/923056306376">Chat on WhatsApp</a>
           </div>
+        </div>
+        <div className="container footer-social">
+          <SocialLinks />
         </div>
       </footer>
     </>

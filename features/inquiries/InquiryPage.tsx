@@ -2,6 +2,7 @@ import { RevealTitle } from "@/features/landing/components/RevealTitle";
 import Link from "next/link";
 import { InteriorLayout } from "@/features/landing/components/InteriorLayout";
 import { InquiryForm } from "./InquiryForm";
+import { SocialLinks } from "@/features/landing/components/SocialLinks";
 export function InquiryPage({ quote = false }: { quote?: boolean }) {
   return (
     <InteriorLayout>
@@ -35,11 +36,9 @@ export function InquiryPage({ quote = false }: { quote?: boolean }) {
                 <a href="tel:+923056306376">+92 305 6306376</a>
                 <a href="https://wa.me/923056306376">Chat on WhatsApp ↗</a>
                 <Link href="/quote">Request a project quote ↗</Link>
-                <a href="https://www.linkedin.com/company/it-techfusion-solutions">
-                  Find us on LinkedIn ↗
-                </a>
               </address>
             )}
+            {!quote && <SocialLinks />}
           </div>
           <div className="studio-panel">
             <h2>{quote ? "Your project brief" : "Send a message"}</h2>
