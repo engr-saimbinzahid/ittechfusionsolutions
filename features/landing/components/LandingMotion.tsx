@@ -18,14 +18,64 @@ export function LandingMotion({
   useGSAP(
     () => {
       const media = gsap.matchMedia();
-      media.add("(prefers-reduced-motion: no-preference)", () => {
+      media.add("(prefers-reduced-motion: no-preference)", (context) => {
         const page = root.current;
         if (!page) return;
-        const laptop = page.querySelector(".laptop");
-        if (laptop) {
+        const hero = page.querySelector(".interior-hero");
+        const backdrop = hero?.querySelector(".interior-hero-image");
+        if (hero && backdrop) {
           gsap.fromTo(
-            laptop.querySelector(".screen"),
-            { rotationX: -85 },
+            backdrop,
+            { scale: 1.075, yPercent: 0 },
+            {
+              scale: 1.075,
+              yPercent: 3,
+              ease: "none",
+              scrollTrigger: {
+                trigger: hero,
+                start: "top top",
+                end: "bottom top",
+                scrub: true,
+              },
+            },
+          );
+        }
+
+        const groups = page.querySelectorAll(
+          ".editorial-grid, .learning-formats, .capability-links, .plan-list, .faq-list, .workshop-list, .policy-grid nav, #openings",
+        );
+        groups.forEach((group) => {
+          const items = Array.from(group.children).filter((item) =>
+            item.matches("article, details, a"),
+          );
+          if (!items.length) return;
+          ScrollTrigger.batch(items, {
+            start: "top 96%",
+            once: true,
+            onEnter: (batch) =>
+              context.add(() => {
+                gsap.fromTo(
+                  batch,
+                  { y: 10, opacity: 0.78 },
+                  {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.46,
+                    stagger: { amount: 0.18 },
+                    ease: "power2.out",
+                    clearProps: "transform,opacity",
+                  },
+                );
+              }),
+          });
+        });
+
+        page.querySelectorAll(".laptop").forEach((laptop) => {
+          const screen = laptop.querySelector(".screen");
+          if (!screen) return;
+          gsap.fromTo(
+            screen,
+            { rotationX: -82 },
             {
               rotationX: 0,
               ease: "none",
@@ -37,7 +87,43 @@ export function LandingMotion({
               },
             },
           );
-        }
+        });
+
+        gsap.utils
+          .toArray<HTMLElement>(
+            ".service-row img, .course-row img, .portfolio-image",
+            page,
+          )
+          .forEach((poster) => {
+            const card = poster.closest<HTMLElement>("article");
+            if (!card || !card.parentElement) return;
+            const row = Array.from(card.parentElement.children).filter(
+              (item) =>
+                item instanceof HTMLElement &&
+                item.offsetTop === card.offsetTop,
+            );
+            gsap.fromTo(
+              poster,
+              {
+                clipPath: "inset(0% 0% 15% 0% round 8px)",
+                opacity: 0.55,
+                y: 27,
+                rotationX: -12,
+                transformPerspective: 900,
+              },
+              {
+                clipPath: "inset(0% 0% 0% 0% round 8px)",
+                opacity: 1,
+                y: 0,
+                rotationX: 0,
+                duration: 0.72,
+                delay: Math.min(row.indexOf(card) * 0.09, 0.18),
+                ease: "power3.out",
+                clearProps: "clipPath,transform,opacity",
+                scrollTrigger: { trigger: card, start: "top 92%", once: true },
+              },
+            );
+          });
 
         const stages = Array.from(
           page.querySelectorAll<HTMLElement>(".stages li"),
@@ -69,6 +155,36 @@ export function LandingMotion({
             scrollTrigger: { trigger: partners, start: "top 94%", once: true },
           });
 
+        const magnetic = Array.from(
+          page.querySelectorAll<HTMLElement>(
+            ".navquote, .hero .pathway a, .interior-hero .pill",
+          ),
+        );
+        const leave = (event: PointerEvent) => {
+          if (event.currentTarget instanceof HTMLElement) {
+            event.currentTarget.style.removeProperty("--arrow-x");
+            event.currentTarget.style.removeProperty("--arrow-y");
+          }
+        };
+        const move = (event: PointerEvent) => {
+          const target = event.currentTarget;
+          if (event.pointerType !== "mouse" || !(target instanceof HTMLElement))
+            return;
+          const rect = target.getBoundingClientRect();
+          target.style.setProperty(
+            "--arrow-x",
+            `${((event.clientX - rect.left) / rect.width - 0.5) * 10}px`,
+          );
+          target.style.setProperty(
+            "--arrow-y",
+            `${((event.clientY - rect.top) / rect.height - 0.5) * 6}px`,
+          );
+        };
+        magnetic.forEach((target) => {
+          target.addEventListener("pointermove", move, { passive: true });
+          target.addEventListener("pointerleave", leave);
+        });
+
         const visible = new Set<Element>();
         const update = () =>
           visible.forEach((element) =>
@@ -85,10 +201,18 @@ export function LandingMotion({
           update();
         });
         page
-          .querySelectorAll(".domain-globe, .contactbox, footer")
+          .querySelectorAll(
+            ".domain-globe, .contactbox, .contact-surface, footer",
+          )
           .forEach((el) => observer.observe(el));
         document.addEventListener("visibilitychange", update);
         return () => {
+          magnetic.forEach((target) => {
+            target.removeEventListener("pointermove", move);
+            target.removeEventListener("pointerleave", leave);
+            target.style.removeProperty("--arrow-x");
+            target.style.removeProperty("--arrow-y");
+          });
           observer.disconnect();
           document.removeEventListener("visibilitychange", update);
           visible.forEach((el) => el.removeAttribute("data-animating"));

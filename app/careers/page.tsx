@@ -1,3 +1,4 @@
+import { RevealTitle } from "@/features/landing/components/RevealTitle";
 import { InteriorLayout } from "@/features/landing/components/InteriorLayout";
 import { getCatalog } from "@/features/landing/data/catalog";
 import { InquiryForm } from "@/features/inquiries/InquiryForm";
@@ -13,8 +14,9 @@ interface Job {
   short_description: string;
   is_active: number;
   requirements_json: string;
+  responsibilities_json: string;
 }
-function requirements(value: string): string[] {
+function readJobList(value: string): string[] {
   try {
     const data = JSON.parse(value);
     return Array.isArray(data)
@@ -33,7 +35,7 @@ export default async function Careers() {
       <section className="careers-intro studio-surface">
         <div className="container studio-copy">
           <p className="studio-kicker">Careers</p>
-          <h1>Work with us.</h1>
+          <RevealTitle>{"Work with us."}</RevealTitle>
           <p>
             Explore engineering and teaching opportunities with IT TechFusion
             Solutions.
@@ -45,28 +47,47 @@ export default async function Careers() {
       </section>
       <section className="container studio-section" id="openings">
         <h2>Open roles</h2>
-        {jobs.map((j) => (
-          <details className="role-row" key={j.slug}>
-            <summary>
-              <small>{j.department}</small>
-              <strong>{j.title}</strong>
-              <span>
-                {j.location} · {j.job_type}
-              </span>
-            </summary>
-            <div className="role-details">
-              <p>{j.short_description}</p>
-              <p>{j.experience_level}</p>
-              <ul>
-                {requirements(j.requirements_json).map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
-              <h3>Apply for this role</h3>
-              <InquiryForm mode="career" role={j.title} />
-            </div>
-          </details>
-        ))}
+        {jobs.map((j) => {
+          const responsibilities = readJobList(j.responsibilities_json);
+          const requirements = readJobList(j.requirements_json);
+          return (
+            <details className="role-row" key={j.slug}>
+              <summary>
+                <small>{j.department}</small>
+                <strong>{j.title}</strong>
+                <span>
+                  {j.location} · {j.job_type}
+                </span>
+              </summary>
+              <div className="role-details">
+                <p>{j.short_description}</p>
+                <p>{j.experience_level}</p>
+                {responsibilities.length > 0 && (
+                  <>
+                    <h3>What you’ll do</h3>
+                    <ul>
+                      {responsibilities.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+                {requirements.length > 0 && (
+                  <>
+                    <h3>What you’ll need</h3>
+                    <ul>
+                      {requirements.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+                <h3>Apply for this role</h3>
+                <InquiryForm mode="career" role={j.title} />
+              </div>
+            </details>
+          );
+        })}
         {!jobs.length && (
           <p>
             Check the <a href={site + "/careers"}>careers directory</a> for

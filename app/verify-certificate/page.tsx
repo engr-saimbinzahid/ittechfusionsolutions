@@ -1,3 +1,4 @@
+import { RevealTitle } from "@/features/landing/components/RevealTitle";
 import { InteriorLayout } from "@/features/landing/components/InteriorLayout";
 import { CertificateLookup } from "@/features/verification/CertificateLookup";
 export const metadata = {
@@ -10,7 +11,7 @@ export default function Verify() {
         <div className="container studio-split">
           <div className="studio-copy">
             <p className="studio-kicker">Academy registry</p>
-            <h1>Verify a certificate.</h1>
+            <RevealTitle>{"Verify a certificate."}</RevealTitle>
             <p>
               Enter the code printed on an IT TechFusion certificate to check
               its recipient, program and issue date.

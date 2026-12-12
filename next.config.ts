@@ -44,7 +44,7 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  allowedDevOrigins: ["192.168.0.100"],
+  allowedDevOrigins: ["192.168.0.100", "100.119.72.61"],
 
   experimental: {
     agentFeedback: true,

@@ -1,0 +1,98 @@
+.reveal-title-window {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.13em;
+  vertical-align: bottom;
+}
+.reveal-title-word {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .reveal-title-word {
+    animation: reveal-word 0.68s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  #main > .interior-hero::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    background: linear-gradient(110deg, #060c16ee, #0b1937a6 85%, transparent);
+    animation: curtain-release 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .journal-filtered article,
+  .fusion-form p[role="status"]:not(:empty),
+  .fusion-form [role="status"] > dl,
+  .role-row[open] .role-details {
+    animation: state-enter 0.38s ease-out backwards;
+  }
+  .brand img {
+    animation: logo-enter 0.54s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .textlink,
+  .journal-list h2 a,
+  .policy-grid nav a {
+    background: linear-gradient(currentColor, currentColor) left bottom / 0 1px
+      no-repeat;
+    transition: background-size 0.27s ease-out;
+  }
+  .textlink:is(:hover, :focus-visible),
+  .journal-list h2 a:is(:hover, :focus-visible),
+  .policy-grid nav a:is(:hover, :focus-visible) {
+    background-size: 100% 1px;
+  }
+  :is(.pill, .navquote, .textlink):is(:hover, :focus-visible) svg path {
+    animation: draw-arrow 0.36s ease-out;
+  }
+  :is(.fusion-button, .journal-filter button, .rail-controls button):active {
+    scale: 0.97;
+  }
+}
+@keyframes reveal-word {
+  from {
+    transform: translateY(105%);
+    opacity: 0.4;
+  }
+}
+@keyframes curtain-release {
+  to {
+    transform: translateX(101%);
+    opacity: 0;
+  }
+}
+@keyframes state-enter {
+  from {
+    opacity: 0.65;
+    transform: translateY(8px);
+  }
+}
+@keyframes logo-enter {
+  from {
+    opacity: 0.45;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+@keyframes draw-arrow {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0.85;
+  }
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(.navquote, .hero .pathway a, .interior-hero .pill) svg {
+    translate: var(--arrow-x, 0px) var(--arrow-y, 0px);
+    transition: translate 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}

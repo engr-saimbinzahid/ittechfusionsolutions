@@ -1,4 +1,5 @@
 "use client";
+import { RevealTitle } from "@/features/landing/components/RevealTitle";
 import Image from "next/image";
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
@@ -35,7 +36,7 @@ export function Hero() {
         sizes="100vw"
       />
       <div className="heroinner">
-        <h1>IT TechFusion Solutions</h1>
+        <RevealTitle>{"IT TechFusion Solutions"}</RevealTitle>
         <p className="tagline">Learn. Build. Grow.</p>
         <p className="intro">
           Technology services and practical IT education. <br />

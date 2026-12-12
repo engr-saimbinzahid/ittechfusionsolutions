@@ -1,7 +1,9 @@
+import { CursorGlow } from "@/features/landing/components/CursorGlow";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import "./studio.css";
+import "./motion.css";
 
 const outfit = localFont({
   src: "../public/landing/outfit.ttf",
@@ -17,8 +19,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={outfit.variable}>
-      <body>{children}</body>
+    <html lang="en" data-scroll-behavior="smooth" className={outfit.variable}>
+      <body>
+        {children}
+        <CursorGlow />
+      </body>
     </html>
   );
 }

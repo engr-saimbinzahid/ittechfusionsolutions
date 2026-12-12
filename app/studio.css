@@ -179,7 +179,7 @@
 .careers-intro {
   background:
     linear-gradient(95deg, #091319 20%, #091319bb 65%, #09131955),
-    url(/landing/card_training_lab.webp) right center/cover;
+    url(/editorial/heroes/careers.webp) right center/cover;
 }
 .role-row summary {
   cursor: pointer;
@@ -390,4 +390,78 @@
 .rail-controls button:disabled {
   opacity: 0.4;
   cursor: default;
+}
+
+.contact-surface {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: #080f17;
+}
+.contact-surface::before {
+  content: "";
+  position: absolute;
+  inset: -22%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 23% 64%, #14576e 0%, transparent 47%),
+    radial-gradient(ellipse at 75% 26%, #302852 0%, transparent 46%),
+    radial-gradient(ellipse at 62% 85%, #1b3554 0%, transparent 47%);
+}
+.academy-lab {
+  background: #eaf0f4;
+}
+.rail-controls .rail-pause {
+  width: auto;
+  padding-inline: 1rem;
+  border-radius: 99px;
+  font-size: 0.85rem;
+}
+.cursor-glow {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .contact-surface::before {
+    animation: contact-light 12s ease-in-out infinite alternate paused;
+  }
+  .contact-surface[data-animating]::before {
+    animation-play-state: running;
+  }
+}
+@keyframes contact-light {
+  from {
+    transform: translate3d(-6%, 4%, 0) rotate(-5deg);
+  }
+  to {
+    transform: translate3d(10%, -7%, 0) rotate(8deg);
+  }
+}
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cursor-glow {
+    display: block;
+    position: fixed;
+    z-index: 6;
+    inset: 0 auto auto 0;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      circle,
+      #73b9f135,
+      #63a0e915 36%,
+      transparent 70%
+    );
+    transition: opacity 0.25s ease;
+  }
+  .cursor-glow[data-active] {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rail-controls .rail-pause {
+    display: none;
+  }
 }

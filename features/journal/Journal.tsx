@@ -12,6 +12,7 @@ export interface Post {
 }
 export function Journal({ posts }: { posts: Post[] }) {
   const [category, select] = useState("All");
+  const [filtered, setFiltered] = useState(false);
   const visible = posts.filter(
     (p) => category === "All" || p.category === category,
   );
@@ -22,15 +23,30 @@ export function Journal({ posts }: { posts: Post[] }) {
           <button
             key={c}
             aria-pressed={c === category}
-            onClick={() => select(c)}
+            onClick={() => {
+              if (c !== category) {
+                setFiltered(true);
+                select(c);
+              }
+            }}
           >
             {c}
           </button>
         ))}
       </div>
-      <div className="journal-list">
-        {visible.map((p) => (
-          <article key={p.slug}>
+      <div
+        className={filtered ? "journal-list journal-filtered" : "journal-list"}
+        key={category}
+      >
+        {visible.map((p, index) => (
+          <article
+            key={p.slug}
+            style={
+              filtered
+                ? { animationDelay: `${Math.min(index, 5) * 45}ms` }
+                : undefined
+            }
+          >
             <small>{p.category}</small>
             <div>
               <h2>

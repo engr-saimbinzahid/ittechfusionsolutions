@@ -1,22 +1,11 @@
-import Image from "next/image";
+import { TrainingLaptop } from "./TrainingLaptop";
 import { site } from "../data/content";
 import { Arrow } from "./Arrow";
 export function Academy() {
   return (
     <section className="section" id="academy">
       <div className="container split">
-        <div className="laptop">
-          <div className="screen">
-            <Image
-              src="/landing/card_training_lab.webp"
-              alt="Computer workstations in a technical training lab"
-              width={740}
-              height={535}
-              sizes="(max-width:760px) 90vw, 45vw"
-            />
-          </div>
-          <div className="base" />
-        </div>
+        <TrainingLaptop />
         <div>
           <h2>
             Learn by doing, inside the <em>IT academy</em>

@@ -127,9 +127,9 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <a className="navquote" href={"/quote"}>
+        <Link className="navquote" href="/quote">
           Get a quote <Arrow diagonal />
-        </a>
+        </Link>
       </div>
     </header>
   );

@@ -1,3 +1,4 @@
+import { RevealTitle } from "@/features/landing/components/RevealTitle";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { Contact } from "./Contact";
@@ -25,22 +26,24 @@ export function InteriorHero({
 }: {
   title: string;
   description: string;
-  image: string;
+  image?: string;
   children?: ReactNode;
 }) {
   return (
     <section className="interior-hero">
-      <Image
-        className="interior-hero-image"
-        src={image}
-        alt=""
-        fill
-        sizes="100vw"
-        priority
-      />
+      {image && (
+        <Image
+          className="interior-hero-image"
+          src={image}
+          alt=""
+          fill
+          sizes="100vw"
+          priority
+        />
+      )}
       <div className="interior-hero-shade" />
       <div className="container interior-hero-copy">
-        <h1>{title}</h1>
+        <RevealTitle>{title}</RevealTitle>
         <p>{description}</p>
         {children}
       </div>

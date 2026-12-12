@@ -42,7 +42,7 @@ export default function AboutPage() {
       <InteriorHero
         title="Engineering digital solutions. Mentoring future tech leaders."
         description="Based in Multan, Punjab, Pakistan, IT TechFusion Solutions brings technology services and practical IT education together."
-        image="/landing/hero_cyber_soc.webp"
+        image="/editorial/heroes/about.webp"
       >
         <Link className="pill white" href="/services">
           Explore services
@@ -66,8 +66,8 @@ export default function AboutPage() {
           </div>
           <figure className="about-photo">
             <Image
-              src="/landing/card_training_lab.webp"
-              alt="Students working at computers in a technical training lab"
+              src="/editorial/heroes/about-mentorship.webp"
+              alt="Illustration of an engineer and mentor reviewing work together"
               width={740}
               height={535}
             />

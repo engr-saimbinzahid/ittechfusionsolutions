@@ -1,3 +1,4 @@
+import { RevealTitle } from "@/features/landing/components/RevealTitle";
 import Link from "next/link";
 import { InteriorLayout } from "@/features/landing/components/InteriorLayout";
 import { InquiryForm } from "./InquiryForm";
@@ -14,7 +15,9 @@ export function InquiryPage({ quote = false }: { quote?: boolean }) {
             <p className="studio-kicker">
               {quote ? "Project inquiry" : "Contact"}
             </p>
-            <h1>{quote ? "Request a quote." : "Get in touch."}</h1>
+            <RevealTitle>
+              {quote ? "Request a quote." : "Get in touch."}
+            </RevealTitle>
             <p>
               {quote
                 ? "Tell us what you want to build, the constraints and the timeline."
@@ -32,6 +35,9 @@ export function InquiryPage({ quote = false }: { quote?: boolean }) {
                 <a href="tel:+923056306376">+92 305 6306376</a>
                 <a href="https://wa.me/923056306376">Chat on WhatsApp ↗</a>
                 <Link href="/quote">Request a project quote ↗</Link>
+                <a href="https://www.linkedin.com/company/it-techfusion-solutions">
+                  Find us on LinkedIn ↗
+                </a>
               </address>
             )}
           </div>

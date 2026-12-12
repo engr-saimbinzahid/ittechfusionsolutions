@@ -44,14 +44,22 @@ const questions = [
   ],
 ];
 
-function imageFor(slug: string) {
-  if (/security|penetration|soc|vapt|forensic/.test(slug)) return "security";
-  if (/data|analytics/.test(slug)) return "analytics";
-  if (/ai|automation/.test(slug)) return "automation";
-  if (/cloud|devops|server/.test(slug)) return "cloud";
-  if (/commerce|shop|store/.test(slug)) return "commerce";
-  return "software";
-}
+const illustratedServices = new Set([
+  "cybersecurity-services",
+  "web-development",
+  "full-stack-development",
+  "app-development",
+  "wordpress-development",
+  "devops-services",
+  "ai-automation",
+  "ai-agent-development",
+  "machine-learning",
+  "data-analytics",
+  "shopify-services",
+  "digital-marketing",
+  "client-hunting-freelancing",
+]);
+
 export default async function ServicesPage() {
   const [allServices, allPlans] = await Promise.all([
     getCatalog<ServiceRecord>("services"),
@@ -67,7 +75,7 @@ export default async function ServicesPage() {
       <InteriorHero
         title="Technology built for the work ahead."
         description="Software engineering, cybersecurity, cloud delivery and automation for businesses in Pakistan and international markets."
-        image="/landing/hero_cyber_soc.webp"
+        image="/editorial/heroes/services.webp"
       >
         <a className="pill white" href={"/quote"}>
           Request a project quote <Arrow />
@@ -82,13 +90,15 @@ export default async function ServicesPage() {
           <div className="service-catalog">
             {services.map((service) => (
               <article className="service-row" key={service.slug}>
-                <Image
-                  src={`/services/${imageFor(service.slug)}.webp`}
-                  alt=""
-                  width={500}
-                  height={300}
-                  sizes="(max-width:700px) 90vw, (max-width:1000px) 45vw, 30vw"
-                />
+                {illustratedServices.has(service.slug) && (
+                  <Image
+                    src={`/services/catalog/${service.slug}.webp`}
+                    alt=""
+                    width={500}
+                    height={300}
+                    sizes="(max-width:700px) 90vw, (max-width:1000px) 45vw, 30vw"
+                  />
+                )}
                 <div>
                   <p className="catalog-category">{service.category}</p>
                   <h3>{service.title}</h3>

@@ -14,7 +14,7 @@ export default async function BlogPage() {
       <InteriorHero
         title="Engineering journal."
         description="Notes on security, software and the technologies we teach."
-        image="/services/security.webp"
+        image="/editorial/heroes/journal.webp"
       />
       <Journal
         posts={posts

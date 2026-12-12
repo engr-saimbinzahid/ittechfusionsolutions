@@ -8,6 +8,15 @@ import {
 import { site } from "@/features/landing/data/content";
 import { getCatalog } from "@/features/landing/data/catalog";
 import type { Post } from "@/features/journal/Journal";
+const covers: Record<string, string> = {
+  "why-cybersecurity-matters-2026": "/editorial/journal/cybersecurity.webp",
+  "full-stack-development-roadmap-beginners":
+    "/editorial/journal/full-stack.webp",
+  "ai-automation-transforming-businesses": "/editorial/journal/automation.webp",
+  "devops-best-practices-2026": "/editorial/journal/devops.webp",
+  "ecommerce-growth-strategies-shopify-woocommerce":
+    "/editorial/journal/commerce.webp",
+};
 type Props = { params: Promise<{ slug: string }> };
 export async function generateStaticParams() {
   const posts = await getCatalog<Post>("blogs");
@@ -64,7 +73,7 @@ export default async function Article({ params }: Props) {
       <InteriorHero
         title={p.title}
         description={p.excerpt}
-        image="/services/security.webp"
+        image={covers[p.slug]}
       >
         <Link className="pill white" href="/blog">
           ← Journal

@@ -15,9 +15,9 @@ export const metadata: Metadata = {
 };
 
 const images: Record<string, string> = {
-  "high-converting-woocommerce-apparel": "card_webdev",
-  "uk-brand-tiktok-growth-campaign": "hero_ai_automation",
-  "tech-channel-youtube-seo-scale": "card_data_analytics",
+  "high-converting-woocommerce-apparel": "woocommerce-apparel",
+  "uk-brand-tiktok-growth-campaign": "social-campaign",
+  "tech-channel-youtube-seo-scale": "video-search",
 };
 const capabilityLinks = [
   ["Software & web", "Explore web and software engineering services."],
@@ -40,7 +40,7 @@ export default async function PortfolioPage() {
       <InteriorHero
         title="Selected work across technology and digital delivery."
         description="Explore work published by IT TechFusion Solutions across commerce, web, and digital growth."
-        image="/landing/hero_ai_automation.webp"
+        image="/editorial/heroes/portfolio.webp"
       />
       <section className="section">
         <div className="container">
@@ -52,15 +52,17 @@ export default async function PortfolioPage() {
             <div className="portfolio-grid">
               {projects.map((project) => (
                 <article className="portfolio-project" key={project.slug}>
-                  <div className="portfolio-image">
-                    <Image
-                      src={`/landing/${images[project.slug] || "card_webdev"}.webp`}
-                      alt=""
-                      width={720}
-                      height={440}
-                      sizes="(max-width:680px) 90vw, (max-width:1000px) 46vw, 32vw"
-                    />
-                  </div>
+                  {images[project.slug] && (
+                    <div className="portfolio-image">
+                      <Image
+                        src={`/editorial/portfolio/${images[project.slug]}.webp`}
+                        alt=""
+                        width={720}
+                        height={440}
+                        sizes="(max-width:680px) 90vw, (max-width:1000px) 46vw, 32vw"
+                      />
+                    </div>
+                  )}
                   <div className="portfolio-copy">
                     <p className="catalog-category">{project.category}</p>
                     <h3>{project.title}</h3>

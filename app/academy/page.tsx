@@ -1,3 +1,5 @@
+import { courseArtwork } from "@/features/landing/data/course-artwork";
+import { TrainingLaptop } from "@/features/landing/components/TrainingLaptop";
 import type { Metadata } from "next";
 import Image from "next/image";
 import {
@@ -15,13 +17,16 @@ export const metadata: Metadata = {
     "Browse practical IT courses, workshops and diploma programs from IT TechFusion Solutions in Multan.",
 };
 
-const courseImages = [
-  "card_cybersecurity",
-  "card_webdev",
-  "card_devops",
-  "card_ai_agent",
-  "card_data_analytics",
-];
+const courseImages: Record<string, string> = {
+  "AI & Emerging Tech": "ai",
+  Cybersecurity: "cybersecurity",
+  "Data Analytics": "analytics",
+  DevOps: "devops",
+  Development: "development",
+  "Networking / Cisco": "networking",
+  Shopify: "shopify",
+  eBay: "marketplaces",
+};
 const learningFormats = [
   [
     "Courses",
@@ -37,18 +42,12 @@ const learningFormats = [
   ],
 ];
 
-function courseImage(index: number) {
-  return courseImages[index % courseImages.length];
-}
-
 export default async function AcademyPage() {
   const [allCourses, allWorkshops] = await Promise.all([
     getCatalog<Course>("courses"),
     getCatalog<Workshop>("workshops"),
   ]);
-  const courses = allCourses
-    .filter((course) => course.is_published === 1)
-    .slice(0, 6);
+  const courses = allCourses.filter((course) => course.is_published === 1);
   const workshops = allWorkshops
     .filter(
       (workshop) =>
@@ -62,7 +61,7 @@ export default async function AcademyPage() {
       <InteriorHero
         title="Build practical skills for a changing industry."
         description="IT courses and hands-on learning from practitioners in Multan, with online study options."
-        image="/landing/hero_cyber_soc.webp"
+        image="/editorial/heroes/academy.webp"
       >
         <a className="pill white" href="#courses">
           Explore courses <Arrow />
@@ -99,18 +98,37 @@ export default async function AcademyPage() {
           </div>
         </div>
       </section>
+      <section className="section academy-lab">
+        <div className="container split">
+          <TrainingLaptop image="/editorial/academy/training-lab.webp" />
+          <div>
+            <h2>Practice in the lab</h2>
+            <p>
+              Work through technical exercises with guidance from practitioners.
+              Choose a course for structured study or a workshop for a shorter,
+              focused session.
+            </p>
+            <a className="pill" href="#workshops">
+              Explore workshops <Arrow />
+            </a>
+          </div>
+        </div>
+      </section>
       <section className="section courses-section" id="courses">
         <div className="container">
           <SectionHeading
-            title="Featured courses"
-            description="A selection from the current published course catalog."
+            title="Course catalog"
+            description="Compare subjects and durations, then contact the academy for fee details."
           />
           {courses.length > 0 ? (
             <div className="course-grid">
-              {courses.map((course, index) => (
+              {courses.map((course) => (
                 <article className="course-row" key={course.slug}>
                   <Image
-                    src={`/landing/${courseImage(index)}.webp`}
+                    src={courseArtwork(
+                      course.slug,
+                      courseImages[course.category] ?? "development",
+                    )}
                     alt=""
                     width={460}
                     height={290}
@@ -122,6 +140,10 @@ export default async function AcademyPage() {
                       {course.duration ? ` · ${course.duration}` : ""}
                     </p>
                     <h3>{course.title}</h3>
+                    {course.fee &&
+                      !/^contact for fee details$/i.test(course.fee.trim()) && (
+                        <p>{course.fee}</p>
+                      )}
                     <p>{course.short_description}</p>
                     <a
                       className="textlink"
@@ -139,9 +161,6 @@ export default async function AcademyPage() {
               <a href={site + "/courses.html"}>Browse the course catalog</a>.
             </p>
           )}
-          <a className="pill" href={site + "/courses.html"}>
-            Browse all courses <Arrow />
-          </a>
         </div>
       </section>
       <section id="workshops" className="section workshop-section">

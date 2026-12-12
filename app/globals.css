@@ -1457,8 +1457,9 @@ footer::before {
 footer::before {
   inset: -25%;
   background:
-    radial-gradient(ellipse at 36% 65%, #226487aa, transparent 47%),
-    radial-gradient(ellipse at 73% 18%, #5d497355, transparent 35%);
+    radial-gradient(ellipse at 32% 65%, #236d91c9, transparent 46%),
+    radial-gradient(ellipse at 71% 30%, #63428e91, transparent 43%),
+    radial-gradient(ellipse at 56% 95%, #12616a94, transparent 40%);
 }
 @media (prefers-reduced-motion: no-preference) {
   .particle-ring {
@@ -1492,17 +1493,21 @@ footer::before {
 }
 @keyframes footer-light {
   from {
-    transform: translateX(-10%);
-    opacity: 0.65;
+    transform: translate3d(-12%, 6%, 0) rotate(-5deg);
+    opacity: 0.7;
   }
   to {
-    transform: translateX(11%);
+    transform: translate3d(12%, -8%, 0) rotate(7deg);
     opacity: 1;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  main[id="main"] {
+  /* Keep page surfaces opaque while the incoming content rises into place. */
+  #main > .hero .heroinner,
+  #main > .interior-hero .interior-hero-copy,
+  #main > .studio-surface > .container,
+  #main > .policy-page > header {
     animation: page-rise-in 720ms cubic-bezier(0.35, 0.08, 0.25, 1);
   }
 }

@@ -1,3 +1,4 @@
+import { RevealTitle } from "@/features/landing/components/RevealTitle";
 import { InteriorLayout } from "@/features/landing/components/InteriorLayout";
 type Document = {
   title: string;
@@ -9,7 +10,7 @@ export function Policy({ document: doc }: { document: Document }) {
     <InteriorLayout>
       <article className="container policy-page">
         <header>
-          <h1>{doc.title}</h1>
+          <RevealTitle>{doc.title}</RevealTitle>
           <p>{doc.updated}</p>
         </header>
         <div className="policy-grid">
