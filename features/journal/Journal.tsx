@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 import { site } from "@/features/landing/data/content";
 export interface Post {
@@ -9,6 +10,7 @@ export interface Post {
   category: string;
   author: string;
   is_published: number;
+  image?: string;
 }
 export function Journal({ posts }: { posts: Post[] }) {
   const [category, select] = useState("All");
@@ -47,8 +49,20 @@ export function Journal({ posts }: { posts: Post[] }) {
                 : undefined
             }
           >
-            <small>{p.category}</small>
+            {p.image ? (
+              <Image
+                className="journal-cover"
+                src={p.image}
+                alt=""
+                width={420}
+                height={260}
+                sizes="(max-width: 700px) 90vw, 20vw"
+              />
+            ) : (
+              <small>{p.category}</small>
+            )}
             <div>
+              {p.image && <small>{p.category}</small>}
               <h2>
                 <Link href={"/blog/" + encodeURIComponent(p.slug)}>
                   {p.title}

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { RevealTitle } from "@/features/landing/components/RevealTitle";
 import { InteriorLayout } from "@/features/landing/components/InteriorLayout";
 type Document = {
@@ -5,7 +6,13 @@ type Document = {
   updated: string;
   sections: { title: string; html: string }[];
 };
-export function Policy({ document: doc }: { document: Document }) {
+export function Policy({
+  document: doc,
+  children,
+}: {
+  document: Document;
+  children?: ReactNode;
+}) {
   return (
     <InteriorLayout>
       <article className="container policy-page">
@@ -33,6 +40,7 @@ export function Policy({ document: doc }: { document: Document }) {
           </div>
         </div>
       </article>
+      {children}
     </InteriorLayout>
   );
 }

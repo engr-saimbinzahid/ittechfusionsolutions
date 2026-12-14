@@ -1,3 +1,4 @@
+import { DiplomaJourney } from "@/features/diplomas/DiplomaJourney";
 import { Collaborations } from "@/features/collaborations/Collaborations";
 import { LandingMotion } from "@/features/landing/components/LandingMotion";
 import { Offerings } from "@/features/landing/components/Offerings";
@@ -21,6 +22,7 @@ export default function Home() {
         <Services />
         <Academy />
         <Approach />
+        <DiplomaJourney showLink />
         <Offerings />
         <About />
         <Collaborations />

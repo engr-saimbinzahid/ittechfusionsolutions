@@ -26,6 +26,8 @@ const nextConfig: NextConfig = {
         "/courses.html": "/academy#courses",
         "/workshops.html": "/academy#workshops",
         "/packages.html": "/services#pricing",
+        "/diplomas.html": "/diplomas",
+        "/diploma": "/diplomas",
         "/team.html": "/about#team",
         "/request-a-quote": "/quote",
       }).map(([source, destination]) => ({

@@ -32,9 +32,10 @@ export function InquiryPage({
                 : "Reach our engineering and academy team in Multan, Pakistan."}
             </p>
             {quote ? (
-              <Link className="studio-link" href="/services">
-                Browse services ↗
-              </Link>
+              <div className="project-inquiry-links">
+                <Link className="studio-link" href="/services">Browse services ↗</Link>
+                <Link className="studio-link" href="/blog/how-to-write-a-software-project-brief">How to write a project brief ↗</Link>
+              </div>
             ) : (
               <address>
                 <a href="mailto:info@ittechfusionsolutions.com">

@@ -20,6 +20,7 @@ export const navigation = [
   ["About", "/about"],
   ["Services", "/services"],
   ["Academy", "/academy"],
+  ["Diplomas", "/diplomas"],
   ["Portfolio", "/portfolio"],
   ["Blog", "/blog"],
   ["Contact", "/contact"],
@@ -52,7 +53,7 @@ export const pathways = [
     title: "Build",
     focus: "Software & infrastructure",
     topics: "Web development · Cloud & DevOps · Cybersecurity",
-    href: "#services",
+    href: "/services",
     action: "Explore services",
   },
   {

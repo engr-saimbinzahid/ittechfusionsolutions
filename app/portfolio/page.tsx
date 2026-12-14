@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import {
   InteriorHero,
   InteriorLayout,
@@ -20,9 +21,17 @@ const images: Record<string, string> = {
   "tech-channel-youtube-seo-scale": "video-search",
 };
 const capabilityLinks = [
-  ["Software & web", "Explore web and software engineering services."],
-  ["Commerce", "See engineering services for online stores."],
-  ["Digital growth", "Learn about social and video platform support."],
+  [
+    "Software & web",
+    "Explore web and software engineering services.",
+    "software",
+  ],
+  ["Commerce", "See engineering services for online stores.", "commerce"],
+  [
+    "Digital growth",
+    "Learn about search, campaigns, and digital growth services.",
+    "growth",
+  ],
 ];
 
 export default async function PortfolioPage() {
@@ -83,14 +92,17 @@ export default async function PortfolioPage() {
         <div className="container">
           <SectionHeading title="Explore by capability" />
           <div className="capability-links">
-            {capabilityLinks.map(([title, description], index) => (
-              <a href={"/services"} key={title}>
+            {capabilityLinks.map(([title, description, category], index) => (
+              <Link href={`/services#category-${category}`} key={title}>
                 <span>0{index + 1}</span>
                 <h3>{title}</h3>
                 <p>{description}</p>
-              </a>
+              </Link>
             ))}
           </div>
+          <Link className="textlink" href="/services#technologies">
+            Explore our tools and technologies ↗
+          </Link>
         </div>
       </section>
       <section className="collaboration-band">

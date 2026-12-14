@@ -6,6 +6,7 @@ export type InquiryMode = "contact" | "quote" | "career";
 const interests = [
   "General inquiry",
   "Academy enrollment",
+  "Diploma enrollment",
   "Technical workshops",
   "Partnerships",
 ];
@@ -28,17 +29,19 @@ export function InquiryForm({
   mode,
   role,
   initialPlan = "",
+  initialTopic = "",
   plans = [],
 }: {
   mode: InquiryMode;
   role?: string;
   initialPlan?: string;
+  initialTopic?: string;
   plans?: QuotePlan[];
 }) {
   const [pending, setPending] = useState(false);
   const [status, setStatus] = useState("");
   const [planSlug, setPlanSlug] = useState(initialPlan);
-  const initialService = initialPlan ? "Monthly Retainer Interest" : "";
+  const initialService = initialPlan ? "Monthly Retainer Interest" : initialTopic;
   const [service, setService] = useState(initialService);
   const [delivered, setDelivered] = useState(false);
   const selected = plans.find((plan) => plan.slug === planSlug);

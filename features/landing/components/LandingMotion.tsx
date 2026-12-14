@@ -42,11 +42,11 @@ export function LandingMotion({
         }
 
         const groups = page.querySelectorAll(
-          ".editorial-grid, .learning-formats, .capability-links, .plan-list, .faq-list, .workshop-list, .policy-grid nav, #openings, [data-team-roster]",
+          ".editorial-grid, .learning-formats, .capability-links, .plan-list, .faq-list, .workshop-list, .service-category-grid, .diploma-milestones, .collaboration-areas, .technology-groups, .policy-grid nav, #openings, [data-team-roster]",
         );
         groups.forEach((group) => {
           const items = Array.from(group.children).filter((item) =>
-            item.matches("article, details, a, li"),
+            item.matches("article, details, a, li, section, .collaboration-areas > div"),
           );
           if (!items.length) return;
           ScrollTrigger.batch(items, {
@@ -143,17 +143,6 @@ export function LandingMotion({
             scrollTrigger: { trigger: stage, start: "top 88%", once: true },
           });
         });
-
-        const partners = page.querySelector(".partner-reel");
-        if (partners)
-          gsap.from(partners.children, {
-            y: 12,
-            opacity: 0.65,
-            duration: 0.6,
-            stagger: 0.08,
-            ease: "power2.out",
-            scrollTrigger: { trigger: partners, start: "top 94%", once: true },
-          });
 
         const magnetic = Array.from(
           page.querySelectorAll<HTMLElement>(

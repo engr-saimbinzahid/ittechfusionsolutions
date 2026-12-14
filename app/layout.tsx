@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import "./studio.css";
 import "./motion.css";
+import "./references.css";
 
 const outfit = localFont({
   src: "../public/landing/outfit.ttf",

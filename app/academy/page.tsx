@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { courseArtwork } from "@/features/landing/data/course-artwork";
 import { TrainingLaptop } from "@/features/landing/components/TrainingLaptop";
 import type { Metadata } from "next";
@@ -78,14 +79,7 @@ export default async function AcademyPage() {
               <a
                 className="learning-format"
                 key={title}
-                href={
-                  index === 0
-                    ? "#courses"
-                    : site +
-                      "/" +
-                      (index === 1 ? "workshops" : "diplomas") +
-                      ".html"
-                }
+                href={["#courses", "#workshops", "/diplomas"][index]}
               >
                 <span>0{index + 1}</span>
                 <h3>{title}</h3>
@@ -202,13 +196,13 @@ export default async function AcademyPage() {
           <div>
             <h2>Looking for a longer study path?</h2>
             <p>
-              Explore diploma programs and career qualifications in the existing
-              academy catalog.
+              Explore the two-year diploma and see how guided practice can lead
+              to applied project work.
             </p>
           </div>
-          <a className="pill white" href={site + "/diplomas.html"}>
+          <Link className="pill white" href="/diplomas">
             Explore diplomas <Arrow />
-          </a>
+          </Link>
         </div>
       </section>
     </InteriorLayout>

@@ -1,6 +1,7 @@
 "use client";
 import { RevealTitle } from "@/features/landing/components/RevealTitle";
 import Image from "next/image";
+import Link from "next/link";
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
@@ -49,10 +50,10 @@ export function Hero() {
               <h2>{item.title}</h2>
               <strong>{item.focus}</strong>
               <p className="topics">{item.topics}</p>
-              <a href={item.href}>
+              <Link href={item.href}>
                 {item.action}
                 <Arrow />
-              </a>
+              </Link>
             </article>
           ))}
         </div>

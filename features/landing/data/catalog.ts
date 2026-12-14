@@ -46,6 +46,9 @@ export interface ServiceRecord {
   image_url: string | null;
   is_active: number;
   pricing_model: string | null;
+  full_description?: string;
+  features?: string[];
+  deliverables?: string[];
 }
 
 export interface ProjectRecord {

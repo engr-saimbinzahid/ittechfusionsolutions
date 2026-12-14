@@ -9,6 +9,8 @@ import {
 import { site } from "@/features/landing/data/content";
 import { getCatalog } from "@/features/landing/data/catalog";
 import type { Post } from "@/features/journal/Journal";
+import { referencePosts } from "@/features/journal/reference-posts";
+
 const covers: Record<string, string> = {
   "why-cybersecurity-matters-2026": "/editorial/journal/cybersecurity.webp",
   "full-stack-development-roadmap-beginners":
@@ -21,13 +23,15 @@ const covers: Record<string, string> = {
 type Props = { params: Promise<{ slug: string }> };
 export async function generateStaticParams() {
   const posts = await getCatalog<Post>("blogs");
-  return (
-    posts.length ? posts : [{ slug: "why-cybersecurity-matters-2026" }]
-  ).map(({ slug }) => ({ slug }));
+  const slugs = new Set([...referencePosts, ...posts].map(({ slug }) => slug));
+  return [...slugs].map((slug) => ({ slug }));
 }
 async function article(
   slug: string,
 ): Promise<(Post & { content: string }) | null> {
+  const localPost = referencePosts.find((post) => post.slug === slug);
+  if (localPost) return localPost;
+
   const response = await fetch(
     site + "/api/blogs/post/" + encodeURIComponent(slug),
     { next: { revalidate: 1800 } },
@@ -92,7 +96,7 @@ async function ArticleContent({ params }: Props) {
       <InteriorHero
         title={p.title}
         description={p.excerpt}
-        image={covers[p.slug]}
+        image={p.image ?? covers[p.slug]}
       >
         <Link className="pill white" href="/blog">
           ← Journal

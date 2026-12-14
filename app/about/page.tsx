@@ -6,7 +6,6 @@ import {
   InteriorLayout,
   SectionHeading,
 } from "@/features/landing/components/InteriorLayout";
-import { site } from "@/features/landing/data/content";
 import { TeamSection } from "@/features/team/TeamSection";
 
 export const metadata: Metadata = {
@@ -17,18 +16,14 @@ export const metadata: Metadata = {
 
 const principles = [
   [
-    "Learn through practice",
-    "Technical education grounded in project work, practical labs and guidance from practitioners.",
+    "Our mission",
+    "Help learners build practical technical skills and help businesses solve real problems with reliable software, cloud infrastructure and defensive security.",
   ],
   [
-    "Build with care",
-    "Software, cloud infrastructure and security work shaped around defined requirements and delivery.",
+    "Our vision",
+    "Connect technical education with engineering practice so learners and businesses in Multan can take part in the wider technology industry.",
   ],
-  [
-    "Grow with purpose",
-    "Develop technical capability for businesses and learners in Multan and beyond.",
-  ],
-];
+] as const;
 
 export default function AboutPage() {
   return (
@@ -79,7 +74,7 @@ export default function AboutPage() {
             title="What guides our work"
             description="Technology delivery and technical education share the same practical foundation."
           />
-          <div className="editorial-grid">
+          <div className="editorial-grid about-principles">
             {principles.map(([title, description]) => (
               <article key={title}>
                 <h3>{title}</h3>
@@ -99,9 +94,9 @@ export default function AboutPage() {
               collaboration and technical education.
             </p>
           </div>
-          <a className="pill white" href={site + "/partners.html"}>
-            Partnership enquiries
-          </a>
+          <Link className="pill white" href="/#collaborations">
+            Meet our collaborators
+          </Link>
         </div>
       </section>
     </InteriorLayout>

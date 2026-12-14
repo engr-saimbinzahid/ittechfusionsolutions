@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { getPublishedPlans } from "@/features/inquiries/plans";
 import { formatPlanPrice } from "@/features/inquiries/plan-summary";
@@ -10,7 +9,8 @@ import {
 } from "@/features/landing/components/InteriorLayout";
 import { Arrow } from "@/features/landing/components/Arrow";
 import { ServiceRecord, getCatalog } from "@/features/landing/data/catalog";
-import { site } from "@/features/landing/data/content";
+import { ServiceCatalog } from "@/features/services/ServiceCatalog";
+import { Technologies } from "@/features/services/Technologies";
 
 export const metadata: Metadata = {
   title: "Technology & Engineering Services | IT TechFusion Solutions",
@@ -35,29 +35,13 @@ const questions = [
   ],
   [
     "Who owns custom software?",
-    "The legacy site states that custom code, assets, configurations and repository rights transfer to the client after project milestones and invoice settlement.",
+    "Custom code, assets, configurations and repository rights transfer to the client after project milestones and invoice settlement.",
   ],
   [
     "How are security assessments authorized?",
     "Security assessments require written authorization and agreed rules of engagement from the system owner.",
   ],
 ];
-
-const illustratedServices = new Set([
-  "cybersecurity-services",
-  "web-development",
-  "full-stack-development",
-  "app-development",
-  "wordpress-development",
-  "devops-services",
-  "ai-automation",
-  "ai-agent-development",
-  "machine-learning",
-  "data-analytics",
-  "shopify-services",
-  "digital-marketing",
-  "client-hunting-freelancing",
-]);
 
 export default async function ServicesPage() {
   const [allServices, plans] = await Promise.all([
@@ -73,50 +57,17 @@ export default async function ServicesPage() {
         description="Software engineering, cybersecurity, cloud delivery and automation for businesses in Pakistan and international markets."
         image="/editorial/heroes/services.webp"
       >
-        <a className="pill white" href={"/quote"}>
-          Request a project quote <Arrow />
-        </a>
-      </InteriorHero>
-      <section className="section">
-        <div className="container">
-          <SectionHeading
-            title="Technology & engineering services"
-            description="Choose a capability to explore with the engineering team."
-          />
-          <div className="service-catalog">
-            {services.map((service) => (
-              <article className="service-row" key={service.slug}>
-                {illustratedServices.has(service.slug) && (
-                  <Image
-                    src={`/services/catalog/${service.slug}.webp`}
-                    alt=""
-                    width={500}
-                    height={300}
-                    sizes="(max-width:700px) 90vw, (max-width:1000px) 45vw, 30vw"
-                  />
-                )}
-                <div>
-                  <p className="catalog-category">{service.category}</p>
-                  <h3>{service.title}</h3>
-                  <p>{service.short_description}</p>
-                  <a
-                    className="textlink"
-                    href={site + "/services.html#" + service.slug}
-                  >
-                    Service details <Arrow diagonal />
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
-          {services.length === 0 && (
-            <p className="catalog-empty">
-              Service details are temporarily unavailable. Contact the team for
-              current capabilities.
-            </p>
-          )}
+        <div className="interior-hero-actions">
+          <a className="pill white" href="#service-catalog">
+            Explore services <Arrow />
+          </a>
+          <Link className="pill white" href="/quote">
+            Request a project quote <Arrow />
+          </Link>
         </div>
-      </section>
+      </InteriorHero>
+      <ServiceCatalog services={services} />
+      <Technologies />
       <section id="pricing" className="section pricing-section">
         <div className="container">
           <SectionHeading
@@ -170,7 +121,7 @@ export default async function ServicesPage() {
         <div className="container">
           <SectionHeading
             title="From discovery through delivery"
-            description="A five-step delivery approach described in the existing service information."
+            description="A five-step delivery approach for planning, building and handing over your project."
           />
           <ol className="service-delivery">
             {delivery.map(([title, description]) => (
@@ -181,6 +132,9 @@ export default async function ServicesPage() {
               </li>
             ))}
           </ol>
+          <Link className="textlink" href="/terms#service-delivery">
+            Read how we deliver services <Arrow diagonal />
+          </Link>
         </div>
       </section>
       <section className="section faq-section">
