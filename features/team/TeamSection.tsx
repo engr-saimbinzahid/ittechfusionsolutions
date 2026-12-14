@@ -28,6 +28,10 @@ export async function TeamSection() {
     { name: coFounder.name, role: coFounder.role, focus: null },
     ...referenceRoster,
   ];
+  const experienceNames = new Set([
+    ...listed.map(({ name }) => name.toLowerCase()),
+    "muhammad saim bin zahid",
+  ]);
   const named = new Map(
     roster
       .filter((entry) => !placeholderNames.has(entry.name.trim().toLowerCase()))
@@ -71,6 +75,11 @@ export async function TeamSection() {
             <li key={person.name}>
               <h3>{person.name}</h3>
               <p className={styles.role}>{person.role}</p>
+              {experienceNames.has(person.name.toLowerCase()) && (
+                <p className={styles.experience}>
+                  3–4 years of industry experience
+                </p>
+              )}
               {person.focus && <p className={styles.bio}>{person.focus}</p>}
             </li>
           ))}
