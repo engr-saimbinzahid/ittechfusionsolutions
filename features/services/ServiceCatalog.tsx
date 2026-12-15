@@ -4,6 +4,7 @@ import type { ServiceRecord } from "@/features/landing/data/catalog";
 import { Arrow } from "@/features/landing/components/Arrow";
 import { SectionHeading } from "@/features/landing/components/InteriorLayout";
 import { serviceCategories } from "./categories";
+import { ServiceDetailsDialog } from "./ServiceDetailsDialog";
 
 const catalogArtwork = new Set<string>(
   serviceCategories.flatMap(({ slugs }) => slugs),
@@ -74,7 +75,10 @@ export function ServiceCatalog({ services }: { services: ServiceRecord[] }) {
               <strong>Training & diplomas</strong>
               <Arrow diagonal />
             </span>
-            <p>Explore applied learning and the two-year diploma pathway.</p>
+            <p>
+              Explore applied learning and six-month, one-year and two-year
+              diploma pathways.
+            </p>
           </Link>
         </nav>
         {!groups.length && (
@@ -110,25 +114,21 @@ export function ServiceCatalog({ services }: { services: ServiceRecord[] }) {
                     <p className="catalog-category">{service.category}</p>
                     <h4>{service.title}</h4>
                     <p>{service.short_description}</p>
-                    <details>
-                      <summary>Explore {service.title}</summary>
-                      {service.full_description &&
-                        service.full_description !==
-                          service.short_description && (
-                          <p>{service.full_description}</p>
-                        )}
-                      <ServiceList
-                        title="Capabilities"
-                        items={service.features}
-                      />
-                      <ServiceList
-                        title="Typical deliverables"
-                        items={service.deliverables}
-                      />
-                      <Link className="textlink" href="/quote">
-                        Request a quote <Arrow diagonal />
-                      </Link>
-                    </details>
+                    <ServiceDetailsDialog title={service.title}>
+                      <p>
+                        {service.full_description || service.short_description}
+                      </p>
+                      <div className="service-dialog-lists">
+                        <ServiceList
+                          title="Capabilities"
+                          items={service.features}
+                        />
+                        <ServiceList
+                          title="Typical deliverables"
+                          items={service.deliverables}
+                        />
+                      </div>
+                    </ServiceDetailsDialog>
                   </div>
                 </article>
               ))}
@@ -144,7 +144,7 @@ function ServiceList({ title, items }: { title: string; items?: string[] }) {
   if (!items?.length) return null;
   return (
     <div>
-      <h5>{title}</h5>
+      <h3>{title}</h3>
       <ul>
         {items.map((item) => (
           <li key={item}>{item}</li>

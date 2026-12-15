@@ -8,10 +8,9 @@ export const chiefExecutive = {
     "Leads IT TechFusion Solutions across software engineering, practical IT education, and cybersecurity.",
 } as const;
 
-// Company LinkedIn roster confirms the affiliation, and SignalHire lists the co-founder title.
-export const coFounder = {
+export const graphicsLead = {
   name: "Sehrish Ansari",
-  role: "Co-Founder",
+  role: "Head of Graphic Design",
   initials: "SA",
 } as const;
 
@@ -61,7 +60,7 @@ export const pathways = [
     title: "Learn",
     focus: "Project-based IT training",
     topics: "Technical courses · Practical labs · Instructor guidance",
-    href: "#academy",
+    href: "/academy",
     action: "Explore training",
   },
   {

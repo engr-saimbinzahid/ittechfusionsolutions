@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { TrainingLaptop } from "./TrainingLaptop";
-import { site } from "../data/content";
 import { Arrow } from "./Arrow";
 export function Academy() {
   return (
@@ -20,7 +19,7 @@ export function Academy() {
             Explore courses <Arrow />
           </a>
           <div className="subnav">
-            <a href={site + "/workshops.html"}>Workshops</a>
+            <Link href="/academy#workshops">Workshops</Link>
             <Link href="/diplomas">Diploma programs</Link>
           </div>
         </div>

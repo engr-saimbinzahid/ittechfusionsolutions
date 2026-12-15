@@ -9,6 +9,7 @@ const interests = [
   "Diploma enrollment",
   "Technical workshops",
   "Partnerships",
+  "Affiliate partnership",
 ];
 const services = [
   "Software development",
@@ -30,18 +31,22 @@ export function InquiryForm({
   role,
   initialPlan = "",
   initialTopic = "",
+  initialMessage = "",
   plans = [],
 }: {
   mode: InquiryMode;
   role?: string;
   initialPlan?: string;
   initialTopic?: string;
+  initialMessage?: string;
   plans?: QuotePlan[];
 }) {
   const [pending, setPending] = useState(false);
   const [status, setStatus] = useState("");
   const [planSlug, setPlanSlug] = useState(initialPlan);
-  const initialService = initialPlan ? "Monthly Retainer Interest" : initialTopic;
+  const initialService = initialPlan
+    ? "Monthly Retainer Interest"
+    : initialTopic;
   const [service, setService] = useState(initialService);
   const [delivered, setDelivered] = useState(false);
   const selected = plans.find((plan) => plan.slug === planSlug);
@@ -295,6 +300,7 @@ export function InquiryForm({
             : "Message"}
         <textarea
           name="message"
+          defaultValue={initialMessage}
           required
           minLength={10}
           maxLength={6000}

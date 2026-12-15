@@ -1,8 +1,8 @@
 import { RevealTitle } from "@/features/landing/components/RevealTitle";
 import { InteriorLayout } from "@/features/landing/components/InteriorLayout";
 import { getCatalog } from "@/features/landing/data/catalog";
-import { InquiryForm } from "@/features/inquiries/InquiryForm";
-import { site } from "@/features/landing/data/content";
+import { ApplyLink } from "@/features/careers/ApplyLink";
+import { InstructorOpenings } from "@/features/careers/InstructorOpenings";
 export const metadata = { title: "Careers | IT TechFusion Solutions" };
 interface Job {
   slug: string;
@@ -45,56 +45,54 @@ export default async function Careers() {
           </a>
         </div>
       </section>
-      <section className="container studio-section" id="openings">
-        <h2>Open roles</h2>
-        {jobs.map((j) => {
-          const responsibilities = readJobList(j.responsibilities_json);
-          const requirements = readJobList(j.requirements_json);
-          return (
-            <details className="role-row" key={j.slug}>
-              <summary>
-                <small>{j.department}</small>
-                <strong>{j.title}</strong>
-                <span>
-                  {j.location} · {j.job_type}
-                </span>
-              </summary>
-              <div className="role-details">
-                <p>{j.short_description}</p>
-                <p>{j.experience_level}</p>
-                {responsibilities.length > 0 && (
-                  <>
-                    <h3>What you’ll do</h3>
-                    <ul>
-                      {responsibilities.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </>
-                )}
-                {requirements.length > 0 && (
-                  <>
-                    <h3>What you’ll need</h3>
-                    <ul>
-                      {requirements.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </>
-                )}
-                <h3>Apply for this role</h3>
-                <InquiryForm mode="career" role={j.title} />
-              </div>
-            </details>
-          );
-        })}
-        {!jobs.length && (
-          <p>
-            Check the <a href={site + "/careers"}>careers directory</a> for
-            current openings.
-          </p>
-        )}
-      </section>
+      <InstructorOpenings />
+      {jobs.length > 0 && (
+        <section className="container studio-section" id="engineering-openings">
+          <h2>Engineering openings</h2>
+          {jobs.map((j) => {
+            const responsibilities = readJobList(j.responsibilities_json);
+            const requirements = readJobList(j.requirements_json);
+            return (
+              <article className="role-row" key={j.slug}>
+                <div className="hiring-category">
+                  <div>
+                    <h3>{j.title}</h3>
+                    <p>
+                      {j.department} · {j.location} · {j.job_type}
+                    </p>
+                  </div>
+                  <ApplyLink role={j.title} />
+                </div>
+                <details className="role-details">
+                  <summary>View role details</summary>
+                  <p>{j.short_description}</p>
+                  <p>{j.experience_level}</p>
+                  {responsibilities.length > 0 && (
+                    <>
+                      <h3>What you’ll do</h3>
+                      <ul>
+                        {responsibilities.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                  {requirements.length > 0 && (
+                    <>
+                      <h3>What you’ll need</h3>
+                      <ul>
+                        {requirements.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                </details>
+              </article>
+            );
+          })}
+        </section>
+      )}
     </InteriorLayout>
   );
 }

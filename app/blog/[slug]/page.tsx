@@ -9,6 +9,7 @@ import {
 import { site } from "@/features/landing/data/content";
 import { getCatalog } from "@/features/landing/data/catalog";
 import type { Post } from "@/features/journal/Journal";
+import { localArticleHref } from "@/features/journal/article-links";
 import { referencePosts } from "@/features/journal/reference-posts";
 
 const covers: Record<string, string> = {
@@ -90,6 +91,13 @@ async function ArticleContent({ params }: Props) {
     ],
     allowedAttributes: { a: ["href"] },
     allowedSchemes: ["https", "http", "mailto"],
+    transformTags: {
+      a: (tagName, attributes) => {
+        const href = attributes.href && localArticleHref(attributes.href);
+        const attribs: Record<string, string> = href ? { href } : {};
+        return { tagName, attribs };
+      },
+    },
   });
   return (
     <>

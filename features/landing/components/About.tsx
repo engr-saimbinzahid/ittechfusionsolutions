@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { chiefExecutive, coFounder } from "../data/content";
+import { chiefExecutive, graphicsLead } from "../data/content";
 import { Arrow } from "./Arrow";
 const destinations = [
   [
@@ -20,6 +20,12 @@ const destinations = [
     "Explore partnerships",
     "#collaborations",
   ],
+  [
+    "For instructors",
+    "Teach live online sessions with our training team. Applicants must live in Multan.",
+    "See teaching openings",
+    "/careers#openings",
+  ],
 ] as const;
 export function About() {
   return (
@@ -38,10 +44,10 @@ export function About() {
           <article key={title}>
             <h3>{title}</h3>
             <p>{desc}</p>
-            <a href={path}>
+            <Link href={path}>
               {action}
               <Arrow />
-            </a>
+            </Link>
           </article>
         ))}
       </div>
@@ -50,7 +56,7 @@ export function About() {
       </a>
       <section className="home-leadership" aria-label="Company leadership">
         <ul className="leadership-list">
-          {[chiefExecutive, coFounder].map((person) => (
+          {[chiefExecutive, graphicsLead].map((person) => (
             <li key={person.name}>
               <span className="leadership-monogram" aria-hidden="true">
                 {person.initials}

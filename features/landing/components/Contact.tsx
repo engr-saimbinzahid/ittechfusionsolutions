@@ -39,6 +39,7 @@ export function Contact() {
             {[
               ["Request a quote", "quote"],
               ["Careers", "careers"],
+              ["Become an affiliate partner", "affiliate-partner"],
               ["Verify a certificate", "verify-certificate"],
               ["Privacy policy", "privacy-policy"],
               ["Terms & conditions", "terms"],

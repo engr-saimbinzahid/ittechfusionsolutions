@@ -17,6 +17,21 @@ const areas = [
   ],
 ] as const;
 
+const educationCollaborations = [
+  {
+    name: "iSeeWaves (Private) Limited",
+    status: "Collaboration agreement",
+    description:
+      "An agreement focused on professional learning, cybersecurity awareness, AI technology and technical development.",
+  },
+  {
+    name: "Skill Spectrum",
+    status: "Proposed training collaboration",
+    description:
+      "A proposal for hands-on training, industry mentorship and student capstone projects.",
+  },
+] as const;
+
 export function Collaborations() {
   return (
     <section
@@ -42,8 +57,8 @@ export function Collaborations() {
               <a href="https://skillorbitsolution.com" className="pill white">
                 Visit Skill Orbit Solution <Arrow diagonal />
               </a>
-              <Link href="/contact?topic=partnership" className="studio-link">
-                Become a collaborator ↗
+              <Link href="/affiliate-partner" className="studio-link">
+                Become an affiliate partner ↗
               </Link>
             </div>
           </div>
@@ -63,6 +78,15 @@ export function Collaborations() {
             </div>
           ))}
         </dl>
+        <div className="education-collaborations">
+          {educationCollaborations.map(({ name, status, description }) => (
+            <article key={name}>
+              <h3>{name}</h3>
+              <p className="collaboration-status">{status}</p>
+              <p>{description}</p>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

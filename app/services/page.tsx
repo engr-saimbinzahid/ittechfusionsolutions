@@ -158,9 +158,14 @@ export default async function ServicesPage() {
               Share the project scope and the team can discuss the next step.
             </p>
           </div>
-          <a className="pill white" href={"/quote"}>
-            Request a quote <Arrow />
-          </a>
+          <div className="interior-hero-actions">
+            <Link className="pill white" href="/quote">
+              Request a quote <Arrow />
+            </Link>
+            <Link className="studio-link" href="/affiliate-partner">
+              Become an affiliate partner <Arrow diagonal />
+            </Link>
+          </div>
         </div>
       </section>
     </InteriorLayout>

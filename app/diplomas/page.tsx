@@ -5,27 +5,29 @@ import {
   InteriorLayout,
   SectionHeading,
 } from "@/features/landing/components/InteriorLayout";
+import { DiplomaFormats } from "@/features/diplomas/DiplomaFormats";
 import { DiplomaJourney } from "@/features/diplomas/DiplomaJourney";
 import { diplomaAreas } from "@/features/diplomas/content";
 
 export const metadata = {
-  title: "Two-Year IT Diplomas | IT TechFusion Solutions",
+  title: "IT Diploma Programs | IT TechFusion Solutions",
   description:
-    "Explore two-year IT diploma programs, practical learning goals, and inquiries for upcoming intakes.",
+    "Explore six-month, one-year and two-year IT diploma programs and ask about upcoming intakes.",
 };
 
 export default function DiplomaPage() {
   return (
     <InteriorLayout>
       <InteriorHero
-        title="Two-year IT diploma programs"
-        description="Build technical foundations and apply them to practical projects over two years."
+        title="IT diploma programs"
+        description="Study for six months, one year or two years through IT TechFusion’s Academy."
         image="/editorial/heroes/academy.webp"
       >
-        <Link className="pill white" href="/contact?topic=diploma">
-          Ask about enrollment <Arrow />
-        </Link>
+        <a className="pill white" href="#diploma-options">
+          Compare diploma options <Arrow />
+        </a>
       </InteriorHero>
+      <DiplomaFormats />
       <DiplomaJourney />
       <section className="section">
         <div className="container">
@@ -49,7 +51,7 @@ export default function DiplomaPage() {
             <h2>Find the right program for you</h2>
             <p>
               Ask about available intakes, entry requirements, fees, and how the
-              two-year program is assessed.
+              your chosen program is assessed.
             </p>
           </div>
           <Link className="pill white" href="/contact?topic=diploma">

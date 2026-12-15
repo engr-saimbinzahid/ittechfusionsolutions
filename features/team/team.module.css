@@ -43,6 +43,19 @@
   color: var(--muted);
 }
 
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 0.6rem;
+}
+
+.links a {
+  color: #194e7f;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 @media (max-width: 640px) {
   .roster {
     grid-template-columns: 1fr;

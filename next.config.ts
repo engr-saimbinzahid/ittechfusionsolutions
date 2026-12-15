@@ -20,6 +20,19 @@ const nextConfig: NextConfig = {
         destination: "/" + path,
         permanent: true,
       })),
+      {
+        source: "/workshop-detail.html",
+        has: [
+          { type: "query", key: "slug", value: "(?<workshopSlug>[a-z0-9-]+)" },
+        ],
+        destination: "/academy/workshops/:workshopSlug",
+        permanent: true,
+      },
+      {
+        source: "/workshop-detail.html",
+        destination: "/academy#workshops",
+        permanent: true,
+      },
       ...Object.entries({
         "/index.html": "/",
         "/projects.html": "/portfolio",

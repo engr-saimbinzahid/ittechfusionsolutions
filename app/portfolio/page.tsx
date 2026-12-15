@@ -7,7 +7,6 @@ import {
   SectionHeading,
 } from "@/features/landing/components/InteriorLayout";
 import { ProjectRecord, getCatalog } from "@/features/landing/data/catalog";
-import { site } from "@/features/landing/data/content";
 
 export const metadata: Metadata = {
   title: "Portfolio | IT TechFusion Solutions",
@@ -83,7 +82,7 @@ export default async function PortfolioPage() {
           ) : (
             <p className="catalog-empty">
               Published project examples are temporarily unavailable.{" "}
-              <a href={site + "/projects.html"}>Visit the project catalog</a>.
+              <Link href="/contact">Ask about relevant project examples</Link>.
             </p>
           )}
         </div>

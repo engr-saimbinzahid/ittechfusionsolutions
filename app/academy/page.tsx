@@ -1,5 +1,11 @@
 import Link from "next/link";
-import { courseArtwork } from "@/features/landing/data/course-artwork";
+import {
+  isClosedWorkshop,
+  publishedCourses,
+  publishedWorkshops,
+  trainingArtwork,
+  trainingHref,
+} from "@/features/academy/catalog";
 import { TrainingLaptop } from "@/features/landing/components/TrainingLaptop";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -9,8 +15,6 @@ import {
   SectionHeading,
 } from "@/features/landing/components/InteriorLayout";
 import { Arrow } from "@/features/landing/components/Arrow";
-import { Course, Workshop, getCatalog } from "@/features/landing/data/catalog";
-import { site } from "@/features/landing/data/content";
 
 export const metadata: Metadata = {
   title: "IT Academy | Courses, Workshops & Diplomas",
@@ -18,16 +22,6 @@ export const metadata: Metadata = {
     "Browse practical IT courses, workshops and diploma programs from IT TechFusion Solutions in Multan.",
 };
 
-const courseImages: Record<string, string> = {
-  "AI & Emerging Tech": "ai",
-  Cybersecurity: "cybersecurity",
-  "Data Analytics": "analytics",
-  DevOps: "devops",
-  Development: "development",
-  "Networking / Cisco": "networking",
-  Shopify: "shopify",
-  eBay: "marketplaces",
-};
 const learningFormats = [
   [
     "Courses",
@@ -44,18 +38,10 @@ const learningFormats = [
 ];
 
 export default async function AcademyPage() {
-  const [allCourses, allWorkshops] = await Promise.all([
-    getCatalog<Course>("courses"),
-    getCatalog<Workshop>("workshops"),
+  const [courses, workshops] = await Promise.all([
+    publishedCourses(),
+    publishedWorkshops(),
   ]);
-  const courses = allCourses.filter((course) => course.is_published === 1);
-  const workshops = allWorkshops
-    .filter(
-      (workshop) =>
-        workshop.is_published === 1 &&
-        !workshop.date_time?.includes("Completed"),
-    )
-    .slice(0, 3);
 
   return (
     <InteriorLayout>
@@ -117,12 +103,13 @@ export default async function AcademyPage() {
           {courses.length > 0 ? (
             <div className="course-grid">
               {courses.map((course) => (
-                <article className="course-row" key={course.slug}>
+                <article
+                  className="course-row"
+                  id={`course-${course.slug}`}
+                  key={course.slug}
+                >
                   <Image
-                    src={courseArtwork(
-                      course.slug,
-                      courseImages[course.category] ?? "development",
-                    )}
+                    src={trainingArtwork(course.category, course.slug)}
                     alt=""
                     width={460}
                     height={290}
@@ -139,12 +126,12 @@ export default async function AcademyPage() {
                         <p>{course.fee}</p>
                       )}
                     <p>{course.short_description}</p>
-                    <a
+                    <Link
                       className="textlink"
-                      href={site + "/courses.html#course-" + course.slug}
+                      href={trainingHref("course", course.slug)}
                     >
                       Course details <Arrow diagonal />
-                    </a>
+                    </Link>
                   </div>
                 </article>
               ))}
@@ -152,7 +139,10 @@ export default async function AcademyPage() {
           ) : (
             <p className="catalog-empty">
               Course information is temporarily unavailable.{" "}
-              <a href={site + "/courses.html"}>Browse the course catalog</a>.
+              <Link href="/contact?topic=course">
+                Ask the Academy about courses
+              </Link>
+              .
             </p>
           )}
         </div>
@@ -160,25 +150,28 @@ export default async function AcademyPage() {
       <section id="workshops" className="section workshop-section">
         <div className="container">
           <SectionHeading
-            title="Upcoming workshops"
-            description="Short, focused sessions built around guided practice."
+            title="Workshops"
+            description="Explore focused sessions and past cohorts. Check with the Academy for upcoming dates and availability."
           />
           {workshops.length > 0 ? (
             <div className="workshop-list">
               {workshops.map((workshop) => (
-                <article key={workshop.slug}>
+                <article key={workshop.slug} id={workshop.slug}>
                   <div>
                     <p className="catalog-category">{workshop.category}</p>
                     <h3>{workshop.title}</h3>
                     <p>{workshop.short_description}</p>
+                    {isClosedWorkshop(workshop) && (
+                      <p className="catalog-category">Registration closed</p>
+                    )}
                   </div>
                   <div className="workshop-meta">
                     <span>{workshop.date_time}</span>
                     <span>{workshop.duration}</span>
                     <span>{workshop.fee}</span>
-                    <a href={site + "/workshops.html#" + workshop.slug}>
+                    <Link href={trainingHref("workshop", workshop.slug)}>
                       Workshop details <Arrow diagonal />
-                    </a>
+                    </Link>
                   </div>
                 </article>
               ))}
@@ -186,7 +179,8 @@ export default async function AcademyPage() {
           ) : (
             <p className="catalog-empty">
               There are no upcoming workshop listings at the moment. Check the{" "}
-              <a href={site + "/workshops.html"}>workshop page</a> for updates.
+              <Link href="/contact?topic=workshop">Academy inquiry form</Link>{" "}
+              for updates.
             </p>
           )}
         </div>
@@ -195,10 +189,7 @@ export default async function AcademyPage() {
         <div className="container diploma-banner">
           <div>
             <h2>Looking for a longer study path?</h2>
-            <p>
-              Explore the two-year diploma and see how guided practice can lead
-              to applied project work.
-            </p>
+            <p>Compare six-month, one-year and two-year diploma programs.</p>
           </div>
           <Link className="pill white" href="/diplomas">
             Explore diplomas <Arrow />

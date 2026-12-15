@@ -10,6 +10,13 @@ export interface Course {
   title: string;
   category: string;
   short_description: string;
+  full_description?: string | null;
+  schedule?: string | null;
+  difficulty?: string | null;
+  instructor?: string | null;
+  learning_outcomes?: string[];
+  curriculum?: string[];
+  prerequisites?: string[];
   duration: string | null;
   fee: string | null;
   image_url: string | null;
@@ -21,6 +28,14 @@ export interface Workshop {
   title: string;
   category: string;
   short_description: string;
+  full_description?: string | null;
+  mode?: string | null;
+  instructor?: string | null;
+  workshop_status?: string | null;
+  registration_status?: string | null;
+  schedule_details?: string | null;
+  outline_json?: string | null;
+  objectives_json?: string | null;
   date_time: string | null;
   duration: string | null;
   fee: string | null;

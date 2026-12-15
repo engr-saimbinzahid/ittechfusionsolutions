@@ -2,7 +2,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
-import { site } from "@/features/landing/data/content";
 export interface Post {
   slug: string;
   title: string;
@@ -75,12 +74,7 @@ export function Journal({ posts }: { posts: Post[] }) {
           </article>
         ))}
       </div>
-      {!posts.length && (
-        <p>
-          Explore the latest articles in our{" "}
-          <a href={site + "/blog"}>published journal</a>.
-        </p>
-      )}
+      {!posts.length && <p>No articles are available right now.</p>}
     </section>
   );
 }

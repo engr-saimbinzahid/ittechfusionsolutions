@@ -1,5 +1,6 @@
-import { chiefExecutive, coFounder } from "@/features/landing/data/content";
+import { chiefExecutive, graphicsLead } from "@/features/landing/data/content";
 import { getCatalog } from "@/features/landing/data/catalog";
+import { staffProfiles, type StaffProfile } from "./staff-profiles";
 import { referenceRoster } from "./reference-roster";
 import styles from "./team.module.css";
 
@@ -25,7 +26,7 @@ export async function TeamSection() {
       role: chiefExecutive.role,
       focus: chiefExecutive.description,
     },
-    { name: coFounder.name, role: coFounder.role, focus: null },
+    { name: graphicsLead.name, role: graphicsLead.role, focus: null },
     ...referenceRoster,
   ];
   const experienceNames = new Set([
@@ -37,17 +38,17 @@ export async function TeamSection() {
       .filter((entry) => !placeholderNames.has(entry.name.trim().toLowerCase()))
       .map((entry) => [entry.name.trim().toLowerCase(), entry]),
   );
-  const people = listed.map<{
-    name: string;
-    role: string;
-    focus: string | null;
-  }>((person) => {
+  const people = [...listed, ...staffProfiles].map<StaffProfile>((person) => {
     const key = person.name.toLowerCase();
     const entry = named.get(key);
     named.delete(key);
+    if (staffProfiles.includes(person)) return person;
     return {
       ...person,
-      role: entry?.designation || person.role,
+      role:
+        person.name === graphicsLead.name
+          ? person.role
+          : entry?.designation || person.role,
       focus: entry?.bio || person.focus,
     };
   });
@@ -75,12 +76,29 @@ export async function TeamSection() {
             <li key={person.name}>
               <h3>{person.name}</h3>
               <p className={styles.role}>{person.role}</p>
-              {experienceNames.has(person.name.toLowerCase()) && (
-                <p className={styles.experience}>
-                  3–4 years of industry experience
-                </p>
+              {person.experience ? (
+                <p className={styles.experience}>{person.experience}</p>
+              ) : (
+                experienceNames.has(person.name.toLowerCase()) && (
+                  <p className={styles.experience}>
+                    3–4 years of industry experience
+                  </p>
+                )
               )}
               {person.focus && <p className={styles.bio}>{person.focus}</p>}
+              {person.links && (
+                <div className={styles.links}>
+                  {person.links.map(({ label, href }) => (
+                    <a
+                      href={href}
+                      key={href}
+                      aria-label={`${person.name} on ${label}`}
+                    >
+                      {label}
+                    </a>
+                  ))}
+                </div>
+              )}
             </li>
           ))}
         </ul>
