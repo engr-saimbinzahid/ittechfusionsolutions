@@ -20,5 +20,9 @@ export function isConversation(value: unknown): value is ChatMessage[] {
 }
 
 export function limitAnswer(text: string) {
-  return text.trim().slice(0, maxAnswerLength);
+  return text
+    .trim()
+    .replace(/\*\*(.+?)\*\*/g, "$1")
+    .replace(/(^|\n)#{1,6}\s+/g, "$1")
+    .slice(0, maxAnswerLength);
 }
