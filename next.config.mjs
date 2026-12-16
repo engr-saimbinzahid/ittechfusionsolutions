@@ -1,6 +1,5 @@
-import type { NextConfig } from "next";
-
-const nextConfig: NextConfig = {
+/** @type {import("next").NextConfig} */
+const nextConfig = {
   async redirects() {
     const routes = [
       "about",
@@ -63,6 +62,7 @@ const nextConfig: NextConfig = {
 
   experimental: {
     agentFeedback: true,
+    turbopackPluginRuntimeStrategy: "workerThreads",
   },
 
   cacheComponents: true,
