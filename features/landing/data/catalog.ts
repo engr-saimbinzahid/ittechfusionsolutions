@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import { site } from "./content";
 
 export interface CatalogResponse<T> {
@@ -76,10 +77,11 @@ export interface ProjectRecord {
 }
 
 export async function getCatalog<T>(name: string): Promise<T[]> {
+  "use cache";
+  cacheLife({ revalidate: 1800 });
+
   try {
-    const response = await fetch(`${site}/api/${name}`, {
-      next: { revalidate: 1800 },
-    });
+    const response = await fetch(`${site}/api/${name}`);
     if (!response.ok) return [];
     const result = (await response.json()) as CatalogResponse<T>;
     return result.success && Array.isArray(result.data) ? result.data : [];
