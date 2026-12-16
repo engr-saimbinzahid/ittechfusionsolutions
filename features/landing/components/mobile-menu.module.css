@@ -22,9 +22,6 @@
 .dialog::backdrop {
   background: #081423;
 }
-:global(html:has(#mobile-menu[open])) {
-  overflow: hidden;
-}
 .top {
   display: flex;
   align-items: center;
