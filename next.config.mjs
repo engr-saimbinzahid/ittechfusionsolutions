@@ -49,15 +49,6 @@ const nextConfig = {
       })),
     ];
   },
-  async rewrites() {
-    return [
-      {
-        source: "/api/verify/:code",
-        destination:
-          "https://ittechfusionsolutions.com/api/certificates/verify/:code",
-      },
-    ];
-  },
   allowedDevOrigins: ["192.168.0.100", "100.119.72.61"],
 
   experimental: {

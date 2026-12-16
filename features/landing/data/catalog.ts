@@ -1,5 +1,11 @@
-import { cacheLife } from "next/cache";
-import { site } from "./content";
+import services from "@/features/content/data/services.json";
+import courses from "@/features/content/data/courses.json";
+import workshops from "@/features/content/data/workshops.json";
+import packages from "@/features/content/data/packages.json";
+import projects from "@/features/content/data/projects.json";
+import careers from "@/features/content/data/careers.json";
+import blogs from "@/features/content/data/blogs.json";
+import diplomas from "@/features/content/data/diplomas.json";
 
 export interface CatalogResponse<T> {
   success: boolean;
@@ -76,16 +82,91 @@ export interface ProjectRecord {
   is_featured: number;
 }
 
-export async function getCatalog<T>(name: string): Promise<T[]> {
-  "use cache";
-  cacheLife({ revalidate: 1800 });
+export interface DiplomaRecord {
+  slug: string;
+  title: string;
+  category: string;
+  short_description: string;
+  full_description: string;
+  duration: string | null;
+  fee: string | null;
+  eligibility: string | null;
+  schedule: string | null;
+  instructor: string | null;
+  learning_outcomes: string[];
+  curriculum: string[];
+  prerequisites: string[];
+  is_published: number;
+}
 
+function parseStringList(value: string | undefined): string[] {
+  if (!value) return [];
   try {
-    const response = await fetch(`${site}/api/${name}`);
-    if (!response.ok) return [];
-    const result = (await response.json()) as CatalogResponse<T>;
-    return result.success && Array.isArray(result.data) ? result.data : [];
+    const parsed: unknown = JSON.parse(value);
+    return Array.isArray(parsed)
+      ? parsed.filter((item): item is string => typeof item === "string")
+      : [];
   } catch {
     return [];
   }
+}
+
+const blogArtwork: Record<string, string> = {
+  "why-cybersecurity-matters-2026": "/editorial/journal/cybersecurity.webp",
+  "full-stack-development-roadmap-beginners":
+    "/editorial/journal/full-stack.webp",
+  "ai-automation-transforming-businesses":
+    "/editorial/journal/automation.webp",
+  "devops-best-practices-2026": "/editorial/journal/devops.webp",
+  "ecommerce-growth-strategies-shopify-woocommerce":
+    "/editorial/journal/commerce.webp",
+};
+
+const localCatalogs: Record<string, unknown[]> = {
+  services: services.map((service) => ({ ...service, pricing_model: null })),
+  courses: courses.map((course) => ({
+    ...course,
+    learning_outcomes: parseStringList(course.learning_outcomes_json),
+    curriculum: parseStringList(course.curriculum_json),
+    prerequisites: parseStringList(course.prerequisites_json),
+  })),
+  workshops: workshops.map((workshop) => ({
+    ...workshop,
+    outline_json: workshop.outline_json ?? workshop.outline,
+    objectives_json: workshop.objectives_json ?? workshop.objectives,
+  })),
+  packages,
+  projects: projects.map((project) => ({
+    ...project,
+    short_description: project.short_description ?? project.short_desc ?? "",
+    image_url: null,
+  })),
+  careers: careers.map((career) => ({
+    ...career,
+    requirements_json: career.requirements_json ?? career.requirements,
+    responsibilities_json:
+      career.responsibilities_json ?? career.responsibilities,
+  })),
+  blogs: blogs.map((post) => ({
+    ...post,
+    image: blogArtwork[post.slug],
+  })),
+};
+
+localCatalogs.diplomas = diplomas.map((diploma) => ({
+  ...diploma,
+  learning_outcomes: parseStringList(diploma.learning_outcomes_json),
+  curriculum: parseStringList(diploma.curriculum_json),
+  prerequisites: parseStringList(diploma.prerequisites_json),
+}));
+
+export async function getCatalog<T>(name: string): Promise<T[]> {
+  const records = localCatalogs[name];
+  return records ? (records as T[]) : [];
+}
+
+export async function getPublishedDiplomas(): Promise<DiplomaRecord[]> {
+  return (localCatalogs.diplomas as DiplomaRecord[]).filter(
+    (diploma) => diploma.is_published === 1,
+  );
 }

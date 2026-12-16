@@ -1,0 +1,288 @@
+[
+  {
+    "slug": "cybersecurity-services",
+    "icon": "shield-check",
+    "title": "Cybersecurity Services",
+    "category": "Security",
+    "short_description": "Enterprise vulnerability assessments, penetration testing, security operations (SOC), and regulatory compliance audits.",
+    "full_description": "We safeguard corporate networks, cloud environments, and web applications through proactive penetration testing, continuous SOC monitoring, vulnerability remediations, and threat posture hardening.",
+    "features": [
+      "Penetration Testing (VAPT)",
+      "SOC Monitoring & SIEM Analysis",
+      "Vulnerability Assessment & Hardening",
+      "Incident Response & Digital Forensics"
+    ],
+    "deliverables": [
+      "Detailed Vulnerability & Remediation Report",
+      "Executive Security Briefing",
+      "Follow-up Re-testing & Validation"
+    ],
+    "image": "/assets/images/card_cybersecurity.jpg",
+    "image_url": null,
+    "is_active": 1
+  },
+  {
+    "slug": "web-development",
+    "icon": "globe",
+    "title": "Web Development",
+    "category": "Development",
+    "short_description": "Custom, blazing-fast, and responsive web development built on modern web standards and architectures.",
+    "full_description": "We architect and build bespoke corporate websites, interactive portals, and performant web properties engineered for speed, search optimization, and seamless mobile responsiveness.",
+    "features": [
+      "Custom Frontend Engineering",
+      "Semantic HTML5 & Vanilla CSS/JS",
+      "SEO Architecture & Performance",
+      "Cross-browser & Mobile Optimization"
+    ],
+    "deliverables": [
+      "Production-Ready Web Application",
+      "Clean Modular Source Code",
+      "Deployment & CI/CD Pipeline"
+    ],
+    "image": "/assets/images/card_webdev.jpg",
+    "image_url": null,
+    "is_active": 1
+  },
+  {
+    "slug": "full-stack-development",
+    "icon": "layers",
+    "title": "Full-Stack Development",
+    "category": "Development",
+    "short_description": "End-to-end full-stack architectures combining reactive frontends with robust, scalable backend APIs and databases.",
+    "full_description": "Comprehensive digital engineering covering frontend interfaces, microservices, RESTful and GraphQL APIs, relational/document databases, and secure authentication workflows.",
+    "features": [
+      "Full-Stack Node.js/Express & React/Next",
+      "Database Architecture & ORM",
+      "Secure Authentication & Role Systems",
+      "Scalable Cloud Integrations"
+    ],
+    "deliverables": [
+      "Full-Stack System Deployment",
+      "REST API Documentation",
+      "Database Migration Scripts"
+    ],
+    "image": "/assets/images/card_webdev.jpg",
+    "image_url": null,
+    "is_active": 1
+  },
+  {
+    "slug": "app-development",
+    "icon": "smartphone",
+    "title": "App Development",
+    "category": "Mobile",
+    "short_description": "High-performance native and cross-platform mobile applications tailored for iOS and Android ecosystems.",
+    "full_description": "We develop intuitive mobile apps that drive customer engagement, incorporating real-time messaging, geolocation, secure payment gateways, and fluid micro-interactions.",
+    "features": [
+      "Cross-Platform iOS & Android Apps",
+      "Offline-First Data Synchronization",
+      "Native Device API Integrations",
+      "App Store & Play Store Deployment"
+    ],
+    "deliverables": [
+      "Published Mobile App Binaries",
+      "API Integration Layer",
+      "Ongoing Maintenance Support"
+    ],
+    "image": "/assets/images/card_webdev.jpg",
+    "image_url": null,
+    "is_active": 1
+  },
+  {
+    "slug": "wordpress-development",
+    "icon": "layout",
+    "title": "WordPress Development",
+    "category": "CMS",
+    "short_description": "Bespoke WordPress themes, custom plugin engineering, WooCommerce solutions, and performance hardening.",
+    "full_description": "Beyond standard templates, we write clean, secure custom WordPress themes and plugins built for enterprise speed, security, and flexible editorial workflows.",
+    "features": [
+      "Custom Block Theme Development",
+      "Custom Plugin Architecture",
+      "WooCommerce Store Customization",
+      "Speed & Security Hardening"
+    ],
+    "deliverables": [
+      "Custom Theme Files",
+      "Configured Admin Dashboard",
+      "Speed Benchmark Optimization Report"
+    ],
+    "image": "/assets/images/card_webdev.jpg",
+    "image_url": null,
+    "is_active": 1
+  },
+  {
+    "slug": "devops-services",
+    "icon": "server",
+    "title": "DevOps Services",
+    "category": "Cloud",
+    "short_description": "Continuous integration, container orchestration, automated delivery pipelines, and resilient cloud management.",
+    "full_description": "Streamline software delivery cycles with robust CI/CD automation, Docker containerization, Kubernetes orchestration, cloud migration, and automated infrastructure as code.",
+    "features": [
+      "CI/CD Pipeline Automation (GitHub Actions / GitLab)",
+      "Docker & Kubernetes Orchestration",
+      "AWS, Azure & Cloud Architecture",
+      "Automated Monitoring & Alerts"
+    ],
+    "deliverables": [
+      "Infrastructure as Code Scripts",
+      "Zero-Downtime Deployment Setup",
+      "System Health Dashboards"
+    ],
+    "image": "/assets/images/card_devops.jpg",
+    "image_url": null,
+    "is_active": 1
+  },
+  {
+    "slug": "ai-automation",
+    "icon": "cpu",
+    "title": "AI Automation",
+    "category": "AI & Data",
+    "short_description": "Automate repetitive workflows, customer intake, and business operations with state-of-the-art AI solutions.",
+    "full_description": "Harness machine learning and natural language processing to eliminate business bottlenecks, automate document processing, and connect disparate SaaS tools into cohesive automated pipelines.",
+    "features": [
+      "Workflow Automation Pipelines",
+      "Document Processing & Extraction",
+      "Custom AI Integration with ERP/CRM",
+      "Multi-channel Notification Automation"
+    ],
+    "deliverables": [
+      "Deployed Automation Workflows",
+      "Integration Connectors",
+      "Operational User Manual"
+    ],
+    "image": "/assets/images/card_ai_agent.jpg",
+    "image_url": null,
+    "is_active": 1
+  },
+  {
+    "slug": "ai-agent-development",
+    "icon": "bot",
+    "title": "AI Agent Development",
+    "category": "AI & Data",
+    "short_description": "Autonomous AI agents capable of reasoning, utilizing tools, retrieving knowledge, and executing multi-step tasks.",
+    "full_description": "We construct intelligent autonomous agents powered by LLMs with retrieval-augmented generation (RAG), vector embeddings, memory persistence, and tool execution capabilities.",
+    "features": [
+      "Autonomous Multi-Agent Systems",
+      "Tool Use & Function Calling",
+      "Retrieval-Augmented Generation (RAG)",
+      "Private Knowledge Base Integration"
+    ],
+    "deliverables": [
+      "Functional Agent Web/API Service",
+      "Vector Database Pipeline",
+      "Evaluation Benchmarks"
+    ],
+    "image": "/assets/images/card_ai_agent.jpg",
+    "image_url": null,
+    "is_active": 1
+  },
+  {
+    "slug": "machine-learning",
+    "icon": "git-pull-request",
+    "title": "Machine Learning",
+    "category": "AI & Data",
+    "short_description": "Custom predictive algorithms, computer vision, and NLP models engineered for domain-specific business data.",
+    "full_description": "From exploratory data analysis and feature engineering to model training, evaluation, and production deployment via REST APIs, we turn your data into actionable predictions.",
+    "features": [
+      "Predictive Modeling & Classification",
+      "Natural Language Processing (NLP)",
+      "Computer Vision & OCR",
+      "Model Deployment & Serving"
+    ],
+    "deliverables": [
+      "Trained Model Weights & Pipeline",
+      "Inference REST API",
+      "Validation Metrics Report"
+    ],
+    "image": "/assets/images/card_ai_agent.jpg",
+    "image_url": null,
+    "is_active": 1
+  },
+  {
+    "slug": "data-analytics",
+    "icon": "bar-chart-2",
+    "title": "Data Analytics",
+    "category": "AI & Data",
+    "short_description": "Transform raw corporate data into interactive dashboards, KPI visualizers, and actionable executive insights.",
+    "full_description": "We establish modern business intelligence stacks, automated ETL pipelines, and executive dashboards (PowerBI, Tableau, custom web charts) to empower data-driven decisions.",
+    "features": [
+      "Interactive Executive Dashboards",
+      "ETL Data Pipeline Engineering",
+      "Customer & Revenue Analytics",
+      "Automated Reporting Workflows"
+    ],
+    "deliverables": [
+      "Live BI Dashboard Suite",
+      "Clean Data Pipeline Architecture",
+      "Executive Insight Summary"
+    ],
+    "image": "/assets/images/card_data_analytics.jpg",
+    "image_url": null,
+    "is_active": 1
+  },
+  {
+    "slug": "shopify-services",
+    "icon": "shopping-bag",
+    "title": "Shopify Services",
+    "category": "E-commerce",
+    "short_description": "Full-cycle Shopify store design, Liquid theme customization, custom app integrations, and conversion optimization.",
+    "full_description": "From launching high-converting storefronts to bespoke Liquid theme engineering and private Shopify apps, we scale e-commerce brands efficiently.",
+    "features": [
+      "Shopify Store Setup & Architecture",
+      "Custom Liquid Theme Engineering",
+      "Private App & API Integrations",
+      "Checkout & Conversion Optimization"
+    ],
+    "deliverables": [
+      "Fully Configured Shopify Store",
+      "Custom Theme Components",
+      "Speed & SEO Audit"
+    ],
+    "image": "/assets/images/card_ecommerce.jpg",
+    "image_url": null,
+    "is_active": 1
+  },
+  {
+    "slug": "digital-marketing",
+    "icon": "trending-up",
+    "title": "Digital Marketing",
+    "category": "Marketing",
+    "short_description": "Strategic digital growth, search engine optimization (SEO), paid acquisition, and content-driven branding.",
+    "full_description": "Data-driven marketing campaigns designed to generate qualified business leads, scale search visibility, and convert traffic into long-term clients.",
+    "features": [
+      "Technical & On-Page SEO",
+      "Search & Social Paid Advertising",
+      "Content Strategy & Lead Funnels",
+      "Analytics & Attribution Tracking"
+    ],
+    "deliverables": [
+      "Comprehensive Campaign Strategy",
+      "Active Ad Campaigns & Creatives",
+      "Monthly Performance ROI Reports"
+    ],
+    "image": "/assets/images/card_ecommerce.jpg",
+    "image_url": null,
+    "is_active": 1
+  },
+  {
+    "slug": "client-hunting-freelancing",
+    "icon": "briefcase",
+    "title": "Client Hunting / Freelancing Support",
+    "category": "Career & Freelance",
+    "short_description": "Practical mentorship and direct guidance on international client acquisition, proposal writing, and portfolio positioning.",
+    "full_description": "Guidance and battle-tested frameworks for tech professionals to win high-ticket international contracts on Upwork, LinkedIn, direct outreach, and freelancing platforms.",
+    "features": [
+      "Upwork & LinkedIn Profile Optimization",
+      "High-Converting Proposal Frameworks",
+      "Contract Pricing & Negotiation Strategies",
+      "Direct Outreach & Lead Generation"
+    ],
+    "deliverables": [
+      "Personalized Portfolio Audit",
+      "Verified Proposal Templates",
+      "1-on-1 Mentorship Session"
+    ],
+    "image": "/assets/images/card_training_lab.jpg",
+    "image_url": null,
+    "is_active": 1
+  }
+]

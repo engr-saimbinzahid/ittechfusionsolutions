@@ -1,0 +1,47 @@
+[
+  {
+    "slug": "senior-full-stack-engineer-node-react",
+    "title": "Full-Stack Software Engineer (Node.js & React)",
+    "department": "Software Engineering",
+    "location": "Multan (On-Site / Hybrid)",
+    "job_type": "Full-Time",
+    "experience_level": "2-4 Years",
+    "salary_range": "PKR 120,000 - 220,000 / month",
+    "short_description": "Build scalable enterprise web applications, REST APIs, and modern React/Next.js interfaces for international and local clients.",
+    "responsibilities": "[\"Architect and develop full-stack web applications using Node.js, Express, PostgreSQL/SQLite, and React.\",\"Write clean, maintainable, and security-tested code following modern engineering standards.\",\"Collaborate with UI/UX designers, DevOps engineers, and product leads to deliver client milestones on schedule.\"]",
+    "requirements": "[\"2+ years of production experience with JavaScript/TypeScript, Node.js, and React.\",\"Strong understanding of SQL/NoSQL databases, RESTful APIs, and Git workflows.\",\"Familiarity with Docker, CI/CD, and cloud hosting environments.\"]",
+    "responsibilities_json": "[\"Architect and develop full-stack web applications using Node.js, Express, PostgreSQL/SQLite, and React.\",\"Write clean, maintainable, and security-tested code following modern engineering standards.\",\"Collaborate with UI/UX designers, DevOps engineers, and product leads to deliver client milestones on schedule.\"]",
+    "requirements_json": "[\"2+ years of production experience with JavaScript/TypeScript, Node.js, and React.\",\"Strong understanding of SQL/NoSQL databases, RESTful APIs, and Git workflows.\",\"Familiarity with Docker, CI/CD, and cloud hosting environments.\"]",
+    "is_active": 1
+  },
+  {
+    "slug": "cybersecurity-soc-analyst-vapt",
+    "title": "Cybersecurity & SOC Analyst (VAPT)",
+    "department": "Cybersecurity Operations",
+    "location": "Multan / Remote",
+    "job_type": "Full-Time",
+    "experience_level": "1-3 Years",
+    "salary_range": "PKR 100,000 - 180,000 / month",
+    "short_description": "Conduct vulnerability assessments, penetration testing, SIEM monitoring, and security hardening for enterprise infrastructure.",
+    "responsibilities": "[\"Perform web application, network, and API penetration testing (OWASP Top 10) and deliver actionable audit reports.\",\"Monitor SIEM alerts, investigate security incidents, and assist clients with threat remediation.\",\"Mentor junior trainees in hands-on ethical hacking and defensive security labs.\"]",
+    "requirements": "[\"Hands-on knowledge of Burp Suite, Nmap, Metasploit, Wireshark, and SIEM tooling.\",\"Understanding of ISO 27001, NIST, and cloud security best practices.\",\"Relevant certifications (CEH, Security+, eJPT, or equivalent practical portfolio) preferred.\"]",
+    "responsibilities_json": "[\"Perform web application, network, and API penetration testing (OWASP Top 10) and deliver actionable audit reports.\",\"Monitor SIEM alerts, investigate security incidents, and assist clients with threat remediation.\",\"Mentor junior trainees in hands-on ethical hacking and defensive security labs.\"]",
+    "requirements_json": "[\"Hands-on knowledge of Burp Suite, Nmap, Metasploit, Wireshark, and SIEM tooling.\",\"Understanding of ISO 27001, NIST, and cloud security best practices.\",\"Relevant certifications (CEH, Security+, eJPT, or equivalent practical portfolio) preferred.\"]",
+    "is_active": 1
+  },
+  {
+    "slug": "ai-automation-engineer",
+    "title": "AI Agents & Automation Engineer",
+    "department": "AI & Data Science",
+    "location": "Remote / Hybrid",
+    "job_type": "Full-Time",
+    "experience_level": "1-3 Years",
+    "salary_range": "Competitive / Project Bonus",
+    "short_description": "Design intelligent AI agents, LLM integrations, workflow automations, and predictive analytics pipelines for global businesses.",
+    "responsibilities": "[\"Build conversational AI assistants, RAG pipelines, and multi-step business workflow automations.\",\"Integrate Gemini / OpenAI APIs, webhooks, and CRM platforms cleanly into client systems.\",\"Optimize prompt engineering, evaluation benchmarks, and latency.\"]",
+    "requirements": "[\"Strong Python and/or Node.js skills with experience calling LLM APIs.\",\"Knowledge of vector databases, API integrations, and automation tools.\",\"Portfolio of deployed AI agents or automation projects.\"]",
+    "responsibilities_json": "[\"Build conversational AI assistants, RAG pipelines, and multi-step business workflow automations.\",\"Integrate Gemini / OpenAI APIs, webhooks, and CRM platforms cleanly into client systems.\",\"Optimize prompt engineering, evaluation benchmarks, and latency.\"]",
+    "requirements_json": "[\"Strong Python and/or Node.js skills with experience calling LLM APIs.\",\"Knowledge of vector databases, API integrations, and automation tools.\",\"Portfolio of deployed AI agents or automation projects.\"]",
+    "is_active": 1
+  }
+]

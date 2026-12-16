@@ -6,7 +6,6 @@ import {
   InteriorLayout,
   InteriorHero,
 } from "@/features/landing/components/InteriorLayout";
-import { site } from "@/features/landing/data/content";
 import { getCatalog } from "@/features/landing/data/catalog";
 import type { Post } from "@/features/journal/Journal";
 import { localArticleHref } from "@/features/journal/article-links";
@@ -32,15 +31,8 @@ async function article(
 ): Promise<(Post & { content: string }) | null> {
   const localPost = referencePosts.find((post) => post.slug === slug);
   if (localPost) return localPost;
-
-  const response = await fetch(
-    site + "/api/blogs/post/" + encodeURIComponent(slug),
-    { next: { revalidate: 1800 } },
-  );
-  if (response.status === 404) return null;
-  if (!response.ok) throw new Error("Journal service unavailable");
-  const { data } = await response.json();
-  return data?.is_published === 1 ? data : null;
+  const posts = await getCatalog<Post & { content: string }>("blogs");
+  return posts.find((post) => post.slug === slug && post.is_published === 1) ?? null;
 }
 export async function generateMetadata({ params }: Props) {
   const p = await article((await params).slug);

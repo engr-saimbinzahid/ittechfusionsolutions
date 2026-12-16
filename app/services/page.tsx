@@ -8,7 +8,10 @@ import {
   SectionHeading,
 } from "@/features/landing/components/InteriorLayout";
 import { Arrow } from "@/features/landing/components/Arrow";
-import { ServiceRecord, getCatalog } from "@/features/landing/data/catalog";
+import {
+  getCatalog,
+  type ServiceRecord,
+} from "@/features/landing/data/catalog";
 import { ServiceCatalog } from "@/features/services/ServiceCatalog";
 import { Technologies } from "@/features/services/Technologies";
 
@@ -44,11 +47,11 @@ const questions = [
 ];
 
 export default async function ServicesPage() {
-  const [allServices, plans] = await Promise.all([
+  const [catalogServices, plans] = await Promise.all([
     getCatalog<ServiceRecord>("services"),
     getPublishedPlans(),
   ]);
-  const services = allServices.filter((item) => item.is_active === 1);
+  const services = catalogServices.filter((item) => item.is_active === 1);
 
   return (
     <InteriorLayout>

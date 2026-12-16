@@ -27,7 +27,7 @@ export function CertificateLookup() {
       if (j.verified && j.data) {
         setRecord(j.data);
         setMessage("Certificate verified.");
-      } else setMessage("No active certificate matches this code.");
+      } else setMessage(j.message || "No active certificate matches this code.");
     } catch {
       setMessage("The registry is unavailable. Please try again.");
     } finally {

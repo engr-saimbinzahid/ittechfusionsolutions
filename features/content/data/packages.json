@@ -1,0 +1,98 @@
+[
+  {
+    "slug": "startup",
+    "name": "Startup",
+    "price_pkr": 29999,
+    "is_starting_from": 0,
+    "tagline": "Ideal for early-stage startups and essential digital presence",
+    "features": [
+      "Website & WordPress Core & Security Updates",
+      "Weekly Cloud Backups & Malware Monitoring",
+      "Essential Technical SEO & Site Speed Health",
+      "Up to 10 Basic Content & Graphic Adjustments / month",
+      "Social Media Profile Monitoring (2 Networks)",
+      "Standard WhatsApp & Email Support (24h response SLA)"
+    ],
+    "exclusions": [
+      "Custom software development quoted separately",
+      "Penetration testing & compliance audits excluded",
+      "Dedicated AI agent model training excluded"
+    ],
+    "is_popular": 0,
+    "order_index": 1,
+    "is_published": 1,
+    "billing_period": "month"
+  },
+  {
+    "slug": "standard",
+    "name": "Standard",
+    "price_pkr": 59999,
+    "is_starting_from": 0,
+    "tagline": "Comprehensive tech, e-commerce & growth infrastructure for SMEs",
+    "features": [
+      "Full E-Commerce (Shopify / WooCommerce) Site Maintenance",
+      "Bi-Weekly Security Vulnerability Scans & SSL Hardening",
+      "Advanced On-Page & Technical SEO Optimization",
+      "Up to 25 Content, UI & Product Tweaks / month",
+      "UK TikTok & YouTube Organic Strategy Guidance",
+      "Automated WhatsApp Lead Notification Flow",
+      "Priority 8-Hour SLA Dedicated Technical Support"
+    ],
+    "exclusions": [
+      "Enterprise multi-cloud migration quoted separately",
+      "Major custom software application development excluded"
+    ],
+    "is_popular": 1,
+    "order_index": 2,
+    "is_published": 1,
+    "billing_period": "month"
+  },
+  {
+    "slug": "advanced",
+    "name": "Advanced",
+    "price_pkr": 119999,
+    "is_starting_from": 0,
+    "tagline": "High-velocity development, cybersecurity & autonomous AI workflows",
+    "features": [
+      "Full-Stack Web & Application Architecture Support",
+      "Monthly Vulnerability Assessments & NIST Security Alignment",
+      "Autonomous AI Chatbot & Lead Qualification Assistant Setup",
+      "YouTube Channel Video SEO, Shorts Strategy & Analytics",
+      "Multi-Channel CRM & Lead Workflow Integrations",
+      "Speed & Core Web Vitals Optimization Guarantee",
+      "4-Hour SLA Dedicated Senior Technical Account Lead"
+    ],
+    "exclusions": [
+      "Formal ISO 27001 third-party certification audits quoted separately",
+      "Large-scale enterprise native mobile app builds quoted separately"
+    ],
+    "is_popular": 0,
+    "order_index": 3,
+    "is_published": 1,
+    "billing_period": "month"
+  },
+  {
+    "slug": "premium",
+    "name": "Premium",
+    "price_pkr": 199999,
+    "is_starting_from": 1,
+    "tagline": "Full-spectrum dedicated engineering, cybersecurity & global digital growth",
+    "features": [
+      "Dedicated Multi-Disciplinary Engineering & Security Squad",
+      "Authorized Penetration Testing & ISO 27001 / 42001 Readiness",
+      "Bespoke Autonomous AI Agents & Workflow Automations",
+      "End-to-End UK TikTok & YouTube Creative Campaign Management",
+      "24/7 Security Threat Monitoring, Incident Response & DevOps CI/CD",
+      "Unlimited Technical Revisions & Dedicated Project Manager",
+      "Executive Monthly Strategy Briefings & Live KPI Dashboards"
+    ],
+    "exclusions": [
+      "Third-party paid media advertising budgets paid directly by client",
+      "Multi-system ERP replacements quoted separately"
+    ],
+    "is_popular": 0,
+    "order_index": 4,
+    "is_published": 1,
+    "billing_period": "month"
+  }
+]
