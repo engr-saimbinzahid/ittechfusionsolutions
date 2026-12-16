@@ -1,65 +1,7 @@
-import { chiefExecutive, graphicsLead } from "@/features/landing/data/content";
-import { getCatalog } from "@/features/landing/data/catalog";
-import { staffProfiles, type StaffProfile } from "./staff-profiles";
-import { referenceRoster } from "./reference-roster";
+import { staffProfiles } from "./staff-profiles";
 import styles from "./team.module.css";
 
-interface TeamEntry {
-  name: string;
-  designation: string;
-  bio: string | null;
-}
-
-const placeholderNames = new Set([
-  "lead developer",
-  "security specialist",
-  "senior instructor",
-  "ai engineer",
-  "devops specialist",
-]);
-
-export async function TeamSection() {
-  const roster = await getCatalog<TeamEntry>("team");
-  const listed = [
-    {
-      name: chiefExecutive.name,
-      role: chiefExecutive.role,
-      focus: chiefExecutive.description,
-    },
-    { name: graphicsLead.name, role: graphicsLead.role, focus: null },
-    ...referenceRoster,
-  ];
-  const experienceNames = new Set([
-    ...listed.map(({ name }) => name.toLowerCase()),
-    "muhammad saim bin zahid",
-  ]);
-  const named = new Map(
-    roster
-      .filter((entry) => !placeholderNames.has(entry.name.trim().toLowerCase()))
-      .map((entry) => [entry.name.trim().toLowerCase(), entry]),
-  );
-  const people = [...listed, ...staffProfiles].map<StaffProfile>((person) => {
-    const key = person.name.toLowerCase();
-    const entry = named.get(key);
-    named.delete(key);
-    if (staffProfiles.includes(person)) return person;
-    return {
-      ...person,
-      role:
-        person.name === graphicsLead.name
-          ? person.role
-          : entry?.designation || person.role,
-      focus: entry?.bio || person.focus,
-    };
-  });
-  for (const entry of named.values()) {
-    people.push({
-      name: entry.name.trim(),
-      role: entry.designation,
-      focus: entry.bio,
-    });
-  }
-
+export function TeamSection() {
   return (
     <section
       id="team"
@@ -67,25 +9,33 @@ export async function TeamSection() {
       aria-labelledby="team-title"
     >
       <div className="container">
-        <h2 id="team-title">Meet the team</h2>
-        <p className={styles.intro}>
-          The people behind our engineering work and practical IT education.
-        </p>
+        <div className={styles.heading}>
+          <h2 id="team-title">Meet the team</h2>
+          <p className={styles.intro}>
+            The people behind our engineering work and practical IT education.
+          </p>
+        </div>
         <ul className={styles.roster} data-team-roster>
-          {people.map((person) => (
-            <li key={person.name}>
-              <h3>{person.name}</h3>
-              <p className={styles.role}>{person.role}</p>
-              {person.experience ? (
+          {staffProfiles.map((person) => (
+            <li key={person.name} className={styles.profile}>
+              <div className={styles.identity}>
+                <span className={styles.initials} aria-hidden="true">
+                  {person.name
+                    .split(" ")
+                    .filter(Boolean)
+                    .slice(0, 3)
+                    .map((part) => part[0])
+                    .join("")}
+                </span>
+                <div>
+                  <h3>{person.name}</h3>
+                  <p className={styles.role}>{person.role}</p>
+                </div>
+              </div>
+              {person.experience && (
                 <p className={styles.experience}>{person.experience}</p>
-              ) : (
-                experienceNames.has(person.name.toLowerCase()) && (
-                  <p className={styles.experience}>
-                    3–4 years of industry experience
-                  </p>
-                )
               )}
-              {person.focus && <p className={styles.bio}>{person.focus}</p>}
+              <p className={styles.bio}>{person.focus}</p>
               {person.links && (
                 <div className={styles.links}>
                   {person.links.map(({ label, href }) => (

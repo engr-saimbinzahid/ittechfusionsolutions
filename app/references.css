@@ -1,5 +1,4 @@
-.interior-hero-actions,
-.collaborator-actions {
+.interior-hero-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -52,51 +51,11 @@
   font-weight: 650;
 }
 
-.diploma-milestones h3,
-.collaborator-feature h3 {
+.diploma-milestones h3 {
   margin-block: 0.35rem;
   font-size: clamp(1.35rem, 2.4vw, 2.1rem);
   font-weight: 600;
   line-height: 1.2;
-}
-
-.collaborator-feature img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1.85;
-  object-fit: cover;
-  border: 1px solid #7290aa66;
-  border-radius: 0.75rem;
-}
-
-.collaborator-feature p,
-.collaboration-areas dd {
-  color: #c6d5e4;
-}
-
-.collaborator-feature .collaboration-scope {
-  font-size: 0.9rem;
-}
-
-.collaboration-areas {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-  margin-top: 2.75rem;
-}
-
-.collaboration-areas > div {
-  padding-top: 0.85rem;
-  border-top: 1px solid #557287;
-}
-
-.collaboration-areas dt {
-  font-size: 1.08rem;
-  font-weight: 600;
-}
-
-.collaboration-areas dd {
-  margin: 0.3rem 0 0;
 }
 
 .service-category-grid {
@@ -416,7 +375,6 @@ html:has(.service-dialog:modal) {
   .service-category-grid,
   .service-group-grid,
   .technology-groups,
-  .collaboration-areas,
   .about-principles {
     grid-template-columns: 1fr;
   }
@@ -426,33 +384,6 @@ html:has(.service-dialog:modal) {
   display: flex;
   flex-wrap: wrap;
   gap: 0.65rem 1.25rem;
-}
-
-.education-collaborations {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
-  margin-top: 2.75rem;
-}
-
-.education-collaborations article {
-  padding-top: 1rem;
-  border-top: 1px solid #557287;
-}
-
-.education-collaborations h3 {
-  font-size: clamp(1.25rem, 2.4vw, 1.65rem);
-  font-weight: 600;
-}
-
-.education-collaborations p {
-  color: #c6d5e4;
-  margin-top: 0.45rem;
-}
-
-.education-collaborations .collaboration-status {
-  color: #a7cbef;
-  font-weight: 600;
 }
 
 .audiences {
@@ -581,7 +512,6 @@ html:has(.service-dialog:modal) {
 
 @media (max-width: 640px) {
   .audiences,
-  .education-collaborations,
   .diploma-formats,
   .hiring-intro {
     grid-template-columns: 1fr;

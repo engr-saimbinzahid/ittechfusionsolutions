@@ -1,5 +1,7 @@
 import { getPublishedPlans } from "@/features/inquiries/plans";
 import { site } from "@/features/landing/data/content";
+import { sendFormNotification } from "@/lib/mailer";
+import { submissionRetryAfter } from "@/lib/rate-limit";
 
 const textFields = [
   "full_name",
@@ -91,23 +93,72 @@ export async function POST(request: Request) {
       { status: 422 },
     );
   }
-  try {
-    const upstream = await fetch(site + "/api/inquiries", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        ...fields,
-        monthly_package_interest: plan ? `${plan.name} Package` : undefined,
-      }),
-      signal: AbortSignal.timeout(15000),
-    });
-    const result = await upstream.json();
-    if (!upstream.ok || result.success !== true) throw Error();
-    return Response.json({ success: true });
-  } catch {
-    return Response.json(
-      { success: false, error: "Delivery could not be confirmed." },
-      { status: 502 },
-    );
+  const isForwarded = Boolean(request.headers.get("x-ittechfusion-forward"));
+  if (!isForwarded) {
+    const retryAfter = submissionRetryAfter(request.headers, "inquiry");
+    if (retryAfter) {
+      return Response.json(
+        { success: false, error: "Too many submissions. Please try again shortly." },
+        { status: 429, headers: { "Retry-After": String(retryAfter) } },
+      );
+    }
+
+    // Primary delivery: notification email to CONTACT_EMAIL over Hostinger SMTP.
+    try {
+      await sendFormNotification({
+        formName:
+          fields.inquiry_type === "Career Application"
+            ? "Career Application"
+            : quote
+              ? "Project Quote Request"
+              : "Contact Inquiry",
+        sourcePage: request.headers.get("referer") || "unknown",
+        fields: {
+          ...fields,
+          ...(plan ? { monthly_package_interest: `${plan.name} Package` } : {}),
+        },
+        replyTo: fields.email || undefined,
+      });
+    } catch {
+      return Response.json(
+        { success: false, error: "Delivery could not be confirmed." },
+        { status: 502 },
+      );
+    }
   }
+
+  // Legacy storage forward, kept for a configured external backend. It never
+  // runs against this app itself (self-target or internal forward), and never
+  // from dev servers, so it cannot recurse or push test data to production.
+  const target = new URL(site);
+  const requestHost = (
+    request.headers.get("x-forwarded-host")?.split(",")[0]?.trim() ||
+    request.headers.get("host") ||
+    ""
+  ).toLowerCase();
+  const isSelfTarget = target.host.toLowerCase() === requestHost;
+  if (!isForwarded && !isSelfTarget && process.env.NODE_ENV === "production") {
+    try {
+      const upstream = await fetch(site + "/api/inquiries", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-ittechfusion-forward": "1",
+        },
+        body: JSON.stringify({
+          ...fields,
+          monthly_package_interest: plan ? `${plan.name} Package` : undefined,
+        }),
+        signal: AbortSignal.timeout(15000),
+      });
+      const result = await upstream.json();
+      if (!upstream.ok || result.success !== true) throw Error();
+    } catch {
+      return Response.json(
+        { success: false, error: "Delivery could not be confirmed." },
+        { status: 502 },
+      );
+    }
+  }
+  return Response.json({ success: true });
 }

@@ -1,3 +1,4 @@
+import { ChatLauncher } from "@/features/assistant/ChatLauncher";
 import { CursorTrail } from "@/features/landing/components/CursorTrail";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" data-scroll-behavior="smooth" className={outfit.variable}>
       <body>
         {children}
+        <ChatLauncher />
         <CursorTrail />
       </body>
     </html>

@@ -1,0 +1,154 @@
+MUHAMMAD ISHFAQ
+Data Analyst | Python Developer
+Email: mishfaqch11@gmail.com | Phone: +92 318 3454074
+LinkedIn: https://www.linkedin.com/in/muhammad-ishfaq-8530b82a6
+GitHub: https://github.com/Muhammad-Ishfaqch
+
+1) EDUCATION
+• Bachelor of Science in Computer Science, Government Graduate College, Sadiqabad
+• Certification: Python ka Chilla for Data Science (40 Days of Python for Data Science), Codanics
+• Languages: English, Urdu
+
+2) WORK EXPERIENCE (all remote)
+• Freelance Data & Business Analyst, Self-Employed: 2 years. Data analysis, dashboards and reporting for clients.
+• Data Analyst Intern, Developer's Hub Corporation: Jul 2025 – Aug 2025. EDA, dashboards, predictive models.
+• Python Developer Intern, Brainwave: Nov 2024 – Jan 2025. Python and desktop applications, automation scripts.
+• Web Developer Intern, Bit Build Platform: Jul 2024 – Oct 2024. React.js interfaces and UI components.
+
+3) SKILLS (grouped)
+• Data analysis: Data cleaning and validation, EDA, KPI reporting, Excel, SQL
+• Dashboards and visualisation: Power BI (DAX, data modelling), Streamlit, Plotly, Matplotlib, Seaborn
+• Python: Pandas, NumPy, automation scripts, desktop applications
+• Machine learning: Scikit-learn (Logistic Regression, Decision Trees, K-Means), PyTorch (LSTM)
+• Web development: HTML, CSS, JavaScript, React.js, Django
+• Databases and tools: SQL, MongoDB, Git & GitHub
+
+4) PROJECTS
+• Global Superstore BI Dashboard (Python, Streamlit): sales, profit and customer trends with KPIs and dynamic filters
+• Bank Marketing Prediction (Scikit-learn): EDA and classification to predict term deposit subscriptions
+• Mall Customer Segmentation (K-Means): customer groups and marketing suggestions
+• MSFT Stock Price Prediction (PyTorch LSTM): 30-day forecast with an interactive Plotly chart
+• Weather App (HTML, CSS, JavaScript): real-time weather data using an API
+
+5) WHAT I CAN HELP WITH
+Data analysis and dashboards, Python development and automation, machine learning models, and web development.
+
+My resume is attached. I'm happy to answer any questions or discuss a project or role.
+
+Kind regards,
+Muhammad Ishfaq
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+👨‍💻 *Name: M. Zeeshan Zafar*
+🎓 *Education: Bachelor of Science in Computer Science*
+
+📜 *Certifications:*
+
+🛡️ EC Council Certified Ethical Hacker
+
+🛡️ EC Council Certified Penetration Testing Professional V2 AI
+
+🛡️CISCO SOC 
+
+🧠 Master of Laravel
+
+🌐 Diploma in Computer Networks
+
+🔐 Google Cyber Security Expert
+
+🧪 Tryhackme CompTIA PenTest+
+
+🕷️ TryHackMe Web Pentesting Expert
+
+🛡️ TryHackMe Pre Security
+
+🕵️‍♂️ CodeRed Dark Web Analyst
+
+🐍 CodeRed Python Programmer
+
+
+🏅 *Professional Achievements:*
+
+🚀 Developed the world's first fully open-source, post-quantum resistant, Tor-hosted/onion/dark web platform: KNULL V0ID: The Hell for Quantum Computers
+
+⚔️ Devised a collaborative global web security framework: THE PUNISHER
+
+✍️ Published 3 articles in the World Journal of Advanced Research and Reviews
+
+🌍 Ranked in the Top 3% Worldwide Hackers on TryHackMe
+
+💼 Over 5 years of experience as a Full Stack Developer
+
+🌐 *Portfolios & Profiles:*
+
+🖥️ Portfolio 1: https://mzeeshanzafar28.github.io/zee_folio/
+
+🖥️ Portfolio 2: https://mzeeshanzafar28.github.io/zeefolio/
+
+🐙 GitHub: https://github.com/mzeeshanzafar28
+
+💼 LinkedIn: https://linkedin.com/in/mzeeshanzafar28/
+
+🛡️ TryHackMe: https://tryhackme.com/p/mzeeshanzafar28
+
+🏆 HackerRank: https://www.hackerrank.com/profile/mzeeshanzafar28
+
+📚 W3Schools: https://www.w3profile.com/mzeeshanzafar28
+
+*Projects and Publications*
+
+Knull-V0id: The Hell for Quantum Computers => https://github.com/mzeeshanzafar28/Knull-V0id/
+
+*Blockchain Security: Vulnerabilities and Protective Measures (DOI: 10.30574/wjarr.2025.25.3.0791)* => https://journalwjarr.com/content/blockchain-security-vulnerabilities-and-protective-measures
+
+*AI-Powered Cyberattacks: Impacts and Defense Strategies (DOI: 10.30574/wjarr.2025.25.3.0751)* => https://journalwjarr.com/content/ai-powered-cyberattacks-impacts-and-defense-strategies
+
+*The Punisher: A Collaborative Framework for Global Web Security (DOI: 10.30574/wjarr.2025.25.2.0596)* => https://journalwjarr.com/content/punisher-collaborative-framework-global-web-security
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Muhammad Mubasher Manzoor
+CCNA Instructor & Network Administrator | Rawalpindi, Pakistan
+
+Microsoft AZ-900 certified, CCNA certified, and CCNP trained, with hands-on experience with Cisco routers & switches and MikroTik and Ruijie access points
+
+Malik Saad Ahmed. AI & Devops engineer. Delivers courses in core ai engineering and devops engineering
+
+
+Muhammad Aslam is a Security Researcher and Cyber Security Instructor specializing in Cryptography, AI Security, and Governance, Risk, and Compliance (GRC). A Gold Medalist in BS Cyber Security and currently pursuing an MS in Cyber Security at Air University, he combines academic research with practical instruction in cybersecurity and international compliance standards.
+
+
+
+
+
+
+Malik Huzaifa Arif is a dedicated Cybersecurity Professional with over 4 years of combined experience across academia and industry, specializing in Cybersecurity Operations, SOC analysis, and Digital Forensics. He has extensive experience working on multiple cybersecurity projects, conducting security investigations, analyzing digital evidence, and implementing practical security solutions to address real-world cyber threats.
+
+He possesses strong expertise in SOC operations, threat detection and analysis, incident response, security monitoring, and digital forensic investigations. As a Cybersecurity Lecturer and Professional Trainer, he has delivered academic instruction, professional training sessions, and hands-on laboratory exercises in various cybersecurity domains, including Defensive Security, SOC Operations, Ethical Hacking, and Computer Hacking Forensic Investigation (CHFI). His professional experience combines technical expertise with academic and industry-oriented training, enabling him to bridge the gap between theoretical knowledge and practical cybersecurity applications. He is passionate about mentoring aspiring cybersecurity professionals, developing practical learning environments, conducting cybersecurity research, and contributing to a stronger and more secure digital ecosystem.
+
+
+

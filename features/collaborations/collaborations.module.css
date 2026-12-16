@@ -1,0 +1,35 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+  margin-block: 1.5rem;
+  list-style: none;
+}
+
+.card {
+  display: grid;
+  align-content: start;
+  gap: 0.55rem;
+  padding: 1.25rem;
+  border: 1px solid #557287;
+  border-radius: 0.875rem;
+  background: #11263a;
+}
+
+.logo {
+  position: relative;
+  min-height: 8rem;
+  margin-bottom: 0.5rem;
+  border-radius: 0.5rem;
+  background: white;
+}
+
+.logo img {
+  padding: 0.75rem;
+  object-fit: contain;
+}
+
+.card h3 { font-size: 1.4rem; font-weight: 650; }
+.card p { color: #d2e0ef; }
+.card .status { color: #a8dcff; font-size: 0.875rem; }
+.card a { display: inline-flex; gap: 0.4rem; align-items: center; text-decoration: underline; }
